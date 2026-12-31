@@ -1,11 +1,12 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { Hanzi, LevelSeal, Pinyin, wordParts } from '../components/Text';
+import { MINIMUM_WORDS, wordsInScope } from '../lib/exam/build';
 import { statusOf } from '../lib/srs';
 import { useNow } from '../lib/useNow';
 import { openOverlay } from '../state/navigation';
 import { toggleBookmark, useApp } from '../state/store';
-import { HSK_LEVELS, type HskLevel, type WordStatus } from '../types';
+import { HSK_LEVELS, type DrillScope, type HskLevel, type WordStatus } from '../types';
 
 const ROW_HEIGHT = 76;
 const OVERSCAN = 8;
@@ -25,6 +26,9 @@ export function Library() {
   const list = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ top: memory.scroll, height: 800 });
 
+  const words = useApp((state) => state.words);
+  const quizScope: DrillScope = saved ? 'saved' : (level ?? 'all');
+  const quizCount = useMemo(() => wordsInScope(quizScope, { words, records, bookmarks, now }).length, [quizScope, words, records, bookmarks, now]);
   const results = useMemo(() => index.search({ text: query, level, only: saved ? bookmarks : null }), [index, query, level, saved, bookmarks]);
 
   useEffect(() => {
@@ -121,9 +125,16 @@ export function Library() {
             Saved
           </button>
         </div>
-        <p className="result-count" aria-live="polite">
-          {results.length.toLocaleString('en')} {results.length === 1 ? 'word' : 'words'}
-        </p>
+        <div className="result-line">
+          <p className="result-count" aria-live="polite">
+            {results.length.toLocaleString('en')} {results.length === 1 ? 'word' : 'words'}
+          </p>
+          {!text ? (
+            <button type="button" className="text-button" disabled={quizCount < MINIMUM_WORDS} onClick={() => openOverlay({ type: 'exam', mode: 'practice', scope: quizScope })}>
+              {quizCount < MINIMUM_WORDS ? `Save ${MINIMUM_WORDS} words to quiz` : saved && level !== null ? 'Quiz saved words' : 'Quiz this list'}
+            </button>
+          ) : null}
+        </div>
       </header>
 
       <div

@@ -1,5 +1,6 @@
 import { App as NativeApp } from '@capacitor/app';
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { isBusy } from '../state/navigation';
 import type { ThemeChoice } from '../types';
 
 interface PaperThemePlugin {
@@ -45,7 +46,16 @@ export function handleBackButton(): () => void {
 export async function registerOfflineShell(): Promise<void> {
   if (Capacitor.isNativePlatform() || !import.meta.env.PROD) return;
   const { registerSW } = await import('virtual:pwa-register');
-  registerSW({ immediate: true });
+  let updateReady = false;
+  const activateUpdate = registerSW({
+    immediate: true,
+    onNeedRefresh: () => {
+      updateReady = true;
+    },
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (updateReady && document.visibilityState === 'hidden' && !isBusy()) void activateUpdate(true);
+  });
 }
 
 export function requestDurableStorage(): void {

@@ -1,24 +1,21 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { pinyin as readPinyin } from 'pinyin-pro';
+import { loadLexicon } from './lib/lexicon.mjs';
+import { writeManifest } from './lib/manifest.mjs';
 import { fetchSource, SourceError } from './lib/net.mjs';
 import {
   CHARACTER_SOURCE,
   EDITIONS,
-  FONT_SOURCE,
   LEVELS,
-  READINGS_SOURCE,
   SENTENCE_SOURCES,
-  wordlistSource,
 } from './lib/sources.mjs';
-import { hasForbiddenPunctuation, parseCsv } from './lib/text.mjs';
-import { normaliseNumeric, numericToMarked, splitSyllables, stripTones, toNumeric, toPlain, toneOf } from './lib/pinyin.mjs';
+import { hasForbiddenPunctuation } from './lib/text.mjs';
+import { normaliseNumeric, numericToMarked, stripTones, toNumeric, toPlain, toneOf } from './lib/pinyin.mjs';
 import { characterGloss, conciseMeanings, matchingForms, partsFromCodes, partsFromOfficial } from './lib/definitions.mjs';
 import { curatedSentence, indexSentences, loadSentencePairs, patternSentence, pickSentence, SentenceReader } from './lib/sentences.mjs';
-import { writeHanziFont } from './lib/font.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'public', 'data');
@@ -40,47 +37,6 @@ if (!EDITIONS[edition]) {
 }
 
 const readJson = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
-const levelNumber = (label) => (label === '7-9' ? 7 : Number(label));
-
-function expandOfficialRows(rows) {
-  const expanded = [];
-  for (const row of rows) {
-    const variants = row.Variants ? JSON.parse(row.Variants).filter((item) => !item.Example) : [row];
-    const listedHere = new Set();
-    for (const variant of variants) {
-      const hanzi = variant.Simplified.replace(/[…\d]/g, '');
-      if (listedHere.has(hanzi)) continue;
-      listedHere.add(hanzi);
-      if (!hanzi || [...hanzi].some((char) => !HAN.test(char)) || hanzi === '〇') continue;
-      const hint = /\[([^\]]+)\]/.exec(variant.CEDICT ?? row.CEDICT ?? '');
-      expanded.push({
-        hanzi,
-        traditional: (variant.Traditional ?? row.Traditional).split('|'),
-        pinyin: variant.Pinyin ?? row.Pinyin,
-        parts: partsFromOfficial(variant.POS ?? row.POS),
-        level: levelNumber(row.Level),
-        hint: hint ? normaliseNumeric(hint[1]) : null,
-      });
-    }
-  }
-  return expanded;
-}
-
-function collectSyllables(wordlists) {
-  const known = new Set(['m', 'n', 'ng', 'hm', 'o', 'ei', 'lo', 'yo']);
-  for (const list of wordlists.values()) {
-    for (const entry of list) {
-      for (const form of entry.forms) {
-        for (const item of normaliseNumeric(form.transcriptions.numeric ?? '')) {
-          const letters = item.replace(/\d$/, '');
-          if (letters !== 'r' && /^[a-zü]+$/.test(letters)) known.add(letters);
-        }
-      }
-    }
-  }
-  return known;
-}
-
 function readingFromForm(form) {
   const numeric = normaliseNumeric(form.transcriptions.numeric ?? '');
   const syllables = [];
@@ -96,23 +52,11 @@ async function main() {
   const context = { cacheDir, log };
   log(`building ${EDITIONS[edition].title}`);
 
-  const wordlists = new Map();
-  for (const level of LEVELS) {
-    wordlists.set(level, JSON.parse((await fetchSource(wordlistSource(edition, level), context)).toString('utf8')));
-  }
-  const official = expandOfficialRows(parseCsv((await fetchSource(READINGS_SOURCE, context)).toString('utf8').replace(/^\uFEFF/, '')));
+  const { wordlists, official, lexicon, unread } = await loadLexicon(edition, context);
+  if (unread.length > 0) warn(`${unread.length} official readings could not be split: ${unread.join(', ')}`);
   const dictionaryLines = (await fetchSource(CHARACTER_SOURCE, context)).toString('utf8').trim().split('\n');
   const characters = new Map(dictionaryLines.map((line) => JSON.parse(line)).map((item) => [item.character, item]));
   const overrides = await readJson('data/overrides.json');
-
-  const known = collectSyllables(wordlists);
-  const unread = [];
-  for (const row of official) {
-    row.syllables = splitSyllables(row.pinyin, [...row.hanzi].length, known, row.hint);
-    if (!row.syllables) unread.push(`${row.hanzi} ${row.pinyin}`);
-  }
-  const missingInScope = official.filter((row) => !row.syllables && row.level <= 5);
-  if (missingInScope.length > 0) warn(`${missingInScope.length} official readings could not be split: ${missingInScope.map((row) => `${row.hanzi} ${row.pinyin}`).join(', ')}`);
 
   const byHanzi = new Map();
   for (const [level, list] of wordlists) {
@@ -156,19 +100,6 @@ async function main() {
   for (const draft of drafts.values()) {
     if (!readingsByHanzi.has(draft.hanzi)) readingsByHanzi.set(draft.hanzi, []);
     readingsByHanzi.get(draft.hanzi).push(draft);
-  }
-
-  const lexicon = new Map();
-  for (const row of official) {
-    if (!row.syllables) continue;
-    const reading = row.syllables.join(' ');
-    const previous = lexicon.get(row.hanzi);
-    if (!previous) lexicon.set(row.hanzi, { level: row.level, syllables: row.syllables, ambiguous: false });
-    else if (previous.syllables.join(' ') !== reading) previous.ambiguous = true;
-  }
-  for (const char of ['得', '地', '还', '长', '为', '着', '了', '只', '种', '发', '便', '乐', '数', '差', '背', '倒', '处', '传', '弹', '调', '间', '量', '占', '转', '结', '将', '尽', '难', '强', '切', '曲', '散', '省', '系', '兴', '与', '载', '折', '盛', '待', '担', '供', '落']) {
-    const item = lexicon.get(char);
-    if (item) item.ambiguous = true;
   }
 
   const reader = new SentenceReader(lexicon);
@@ -277,7 +208,6 @@ async function main() {
 
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
-  const digest = createHash('sha256');
   const levels = [];
   const placed = new Set();
   for (const level of LEVELS) {
@@ -291,31 +221,19 @@ async function main() {
     }
     const wordsJson = JSON.stringify({ level, words: levelWords });
     const strokesJson = JSON.stringify(levelStrokes);
-    digest.update(wordsJson).update(strokesJson);
     await writeFile(path.join(outDir, `words-${level}.json`), wordsJson);
     await writeFile(path.join(outDir, `strokes-${level}.json`), strokesJson);
     levels.push({ level, words: levelWords.length, characters: Object.keys(levelStrokes).length });
     log(`level ${level}: ${levelWords.length} words, ${Object.keys(levelStrokes).length} new characters`);
   }
 
-  const glyphs = new Set(words.flatMap((word) => [...word.hanzi, ...word.exampleSentence.hanzi]));
-  try {
-    const font = await fetchSource(FONT_SOURCE, context);
-    const size = await writeHanziFont(font, glyphs, path.join(outDir, 'hanzi.woff2'));
-    log(`hanzi typeface: ${glyphs.size} glyphs, ${(size / 1024).toFixed(0)} KB`);
-  } catch (error) {
-    if (!(error instanceof SourceError)) throw error;
-    warn(`${error.message}\n  The app will use the device's own Chinese typeface.`);
-  }
-
-  const manifest = {
-    version: digest.digest('hex').slice(0, 12),
+  await writeManifest(outDir, {
     edition: EDITIONS[edition].title,
     totalWords: words.length,
     totalCharacters: placed.size,
     levels,
-  };
-  await writeFile(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
+    extras: [],
+  });
   log(`sentences: ${counters.tatoeba} from Tatoeba, ${counters.curated} curated, ${counters.pattern} pattern`);
   log(`done: ${words.length} words, ${placed.size} characters, ${warnings.length} warnings, ${((Date.now() - started) / 1000).toFixed(1)}s`);
 }

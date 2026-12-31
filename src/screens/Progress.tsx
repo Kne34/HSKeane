@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { VoiceNotice } from '../components/Audio';
 import { Choice, Meter, Toggle } from '../components/Controls';
+import { QuizSummary, SessionHistory } from '../components/History';
 import { LevelSeal } from '../components/Text';
 import { isMastered } from '../lib/srs';
 import { currentStreak, recentDays } from '../lib/streak';
@@ -101,6 +102,9 @@ export function Progress() {
         </div>
       </section>
 
+      <QuizSummary />
+      <SessionHistory />
+
       <section aria-labelledby="settings-title">
         <h2 id="settings-title" className="section-label">
           Preferences
@@ -114,7 +118,7 @@ export function Progress() {
         </div>
         <VoiceNotice />
         <p className="colophon">
-          {edition}. {words.length.toLocaleString('en')} words on this device. Definitions from CC-CEDICT, sentences from Tatoeba, strokes from Make Me a Hanzi.
+          {edition}. {words.length.toLocaleString('en')} words on this device. Definitions from CC-CEDICT, sentences from Tatoeba, strokes and character origins from Make Me a Hanzi.
         </p>
       </section>
     </div>

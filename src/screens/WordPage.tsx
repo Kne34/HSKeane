@@ -1,8 +1,10 @@
+import { useRef, useState } from 'react';
 import { AudioButtons } from '../components/Audio';
 import { PageBar } from '../components/Controls';
 import { Icon } from '../components/Icon';
 import { Hanzi, LevelSeal, Pinyin, wordParts } from '../components/Text';
 import { Characters, Example, Meanings } from '../components/WordDetails';
+import { useWordOrigin, WordOrigin } from '../components/WordOrigin';
 import { Writing } from '../components/Writing';
 import { statusOf } from '../lib/srs';
 import { formatDue } from '../lib/time';
@@ -18,6 +20,13 @@ export function WordPage({ word }: { word: Word }) {
   const now = Date.now();
   const status = statusOf(record, now);
   const write = (): void => openOverlay({ type: 'write', id: word.id });
+  const curated = useWordOrigin(word.hanzi) !== null;
+  const [origin, setOrigin] = useState(false);
+  const footnote = useRef<HTMLDivElement>(null);
+  const showOrigin = (): void => {
+    setOrigin(true);
+    window.requestAnimationFrame(() => footnote.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  };
 
   return (
     <div className="page">
@@ -33,7 +42,14 @@ export function WordPage({ word }: { word: Word }) {
       <div className="page-scroll">
         <div className="specimen">
           <Hanzi className={`specimen-hanzi length-${Math.min(5, [...word.hanzi].length)}`}>{word.hanzi}</Hanzi>
-          <Pinyin parts={wordParts(word.pinyin)} className="specimen-pinyin" />
+          <span className="specimen-reading">
+            <Pinyin parts={wordParts(word.pinyin)} className="specimen-pinyin" />
+            {curated ? (
+              <button type="button" className="footnote-mark" aria-label="Read the word origin note" onClick={showOrigin}>
+                1
+              </button>
+            ) : null}
+          </span>
           <AudioButtons text={word.hanzi} label={word.hanzi} />
         </div>
         <Meanings word={word} />
@@ -45,6 +61,9 @@ export function WordPage({ word }: { word: Word }) {
         <Example word={word} />
         <h2 className="section-label">{word.characterBreakdown.length > 1 ? 'Characters' : 'Character'}</h2>
         <Characters word={word} onSelect={write} />
+        <div ref={footnote} className="page-origin">
+          <WordOrigin word={word} open={origin} onToggle={setOrigin} />
+        </div>
         <button type="button" className="button button-outline" onClick={write}>
           <Icon name="brush" size={20} />
           Practice writing
@@ -54,7 +73,7 @@ export function WordPage({ word }: { word: Word }) {
   );
 }
 
-export function WritePage({ word }: { word: Word }) {
+export function WritePage({ word, position }: { word: Word; position: number }) {
   return (
     <div className="page">
       <PageBar title="Writing" onClose={goBack} />
@@ -63,7 +82,7 @@ export function WritePage({ word }: { word: Word }) {
           <Pinyin parts={wordParts(word.pinyin)} />
           <span>{word.meanings[0]}</span>
         </p>
-        <Writing word={word} initialMode="watch" onFinished={() => recordStudy(word.id)} />
+        <Writing word={word} initialMode="watch" initialPosition={position} onFinished={() => recordStudy(word.id)} />
       </div>
     </div>
   );

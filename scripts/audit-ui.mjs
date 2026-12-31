@@ -57,13 +57,15 @@ for (const file of jsonFiles) {
   }
 }
 
-const workflow = '.github/workflows/build-android.yml';
-if (existsSync(path.join(root, workflow))) {
+const workflowDir = path.join(root, '.github', 'workflows');
+const workflows = existsSync(workflowDir) ? (await readdir(workflowDir)).filter((file) => /\.ya?ml$/.test(file)) : [];
+for (const file of workflows) {
   try {
-    const parsed = yaml.load(await readFile(path.join(root, workflow), 'utf8'));
-    if (!parsed?.jobs?.build?.steps?.length) failures.push(`${workflow} has no build steps`);
+    const parsed = yaml.load(await readFile(path.join(workflowDir, file), 'utf8'));
+    const jobs = Object.values(parsed?.jobs ?? {});
+    if (jobs.length === 0 || jobs.some((job) => !job.steps?.length)) failures.push(`${file} has a job without steps`);
   } catch (error) {
-    failures.push(`${workflow} is not valid YAML: ${error.message}`);
+    failures.push(`${file} is not valid YAML: ${error.message}`);
   }
 }
 
@@ -71,4 +73,4 @@ if (failures.length > 0) {
   console.error(`[audit] ${failures.length} problems\n  ${failures.slice(0, 50).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`[audit] ${files.length} UI files are free of dashes and dots, ${jsonFiles.length} JSON files and the workflow are valid`);
+console.log(`[audit] ${files.length} UI files are free of dashes and dots, ${jsonFiles.length} JSON files and ${workflows.length} workflows are valid`);

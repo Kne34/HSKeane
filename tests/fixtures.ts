@@ -12,7 +12,7 @@ export function makeWord(hanzi: string, pinyin: string, meanings: string[], hskL
     partOfSpeech: ['noun'],
     meanings,
     characterBreakdown: [],
-    exampleSentence: { hanzi: `${hanzi}。`, pinyin, pinyinParts: [pinyin], english: meanings[0] ?? '', source: 'curated' },
+    exampleSentence: { hanzi: `${hanzi}。`, pinyin, pinyinParts: [pinyin], english: meanings[0] ?? '', source: 'curated', tokens: [`${hanzi}|${pinyin}`, '。'] },
   };
 }
 

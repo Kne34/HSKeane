@@ -5,20 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#FAF7F2" />
     <meta name="description" content="Offline HSK 3.0 vocabulary, levels 1 to 5" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="HSKeane" />
-    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" href="%BASE_URL%icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="%BASE_URL%icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" sizes="180x180" />
     <title>HSKeane</title>
     <script>
-      try {
-        var choice = localStorage.getItem('hskeane-theme');
-        var dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) document.documentElement.dataset.theme = 'dark';
-      } catch (error) {
-        document.documentElement.dataset.theme = 'light';
-      }
+      (function () {
+        var root = document.documentElement;
+        try {
+          var choice = localStorage.getItem('hskeane-theme');
+          var dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (!dark) return;
+          root.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#191816');
+        } catch (error) {
+          root.dataset.theme = 'light';
+        }
+      })();
     </script>
   </head>
   <body>

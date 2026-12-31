@@ -10,9 +10,9 @@ const MODES: readonly { mode: WritingMode; label: string }[] = [
   { mode: 'memory', label: 'Memory' },
 ];
 
-export function Writing({ word, initialMode, onFinished }: { word: Word; initialMode: WritingMode; onFinished?: () => void }) {
+export function Writing({ word, initialMode, initialPosition = 0, onFinished }: { word: Word; initialMode: WritingMode; initialPosition?: number; onFinished?: () => void }) {
   const chars = [...word.hanzi];
-  const [position, setPosition] = useState(0);
+  const [position, setPosition] = useState(initialPosition);
   const [mode, setMode] = useState<WritingMode>(initialMode);
   const [replay, setReplay] = useState(0);
   const [done, setDone] = useState<ReadonlySet<number>>(new Set());

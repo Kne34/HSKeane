@@ -12,6 +12,7 @@ export interface ExampleSentence {
   hanzi: string;
   pinyin: string;
   pinyinParts: string[];
+  tokens?: string[];
   english: string;
   source: 'tatoeba' | 'curated' | 'pattern';
 }
@@ -42,6 +43,7 @@ export interface DatasetManifest {
   totalWords: number;
   totalCharacters: number;
   levels: { level: HskLevel; words: number; characters: number }[];
+  extras?: string[];
 }
 
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
@@ -64,7 +66,47 @@ export interface DayActivity {
   wordIds: string[];
 }
 
+export interface CharacterPart {
+  part: string;
+  meaning: string | null;
+}
+
+export interface CharacterOrigin {
+  definition: string | null;
+  pinyin: string[];
+  radical: string;
+  radicalMeaning: string | null;
+  structure: string;
+  parts: CharacterPart[];
+  type?: 'pictographic' | 'ideographic' | 'phonosemantic';
+  meaningPart?: CharacterPart;
+  soundPart?: { part: string; pinyin: string | null };
+  hint?: string;
+}
+
+export type OriginTag = 'Metaphor' | 'Historical' | 'Literal Shift' | 'Loanword' | 'Classical' | 'Direct Compound';
+
+export interface WordOriginEntry {
+  hanzi: string;
+  literal: string;
+  parts: string[];
+  why: string;
+  originTag: OriginTag;
+}
+
 export type ThemeChoice = 'light' | 'dark' | 'system';
+
+export type ExamLength = 15 | 30 | 45;
+export type DrillScope = 'all' | HskLevel | 'weak' | 'saved';
+export type DrillFocus = 'mixed' | 'listening' | 'reading' | 'writing' | 'tone';
+
+export interface QuizPreferences {
+  examLength: ExamLength;
+  extraWriting: boolean;
+  focus: DrillFocus;
+  drillLength: number;
+  syncReviews: boolean;
+}
 
 export interface Settings {
   level: HskLevel;
@@ -73,6 +115,7 @@ export interface Settings {
   toneColors: boolean;
   autoplay: boolean;
   theme: ThemeChoice;
+  quiz: QuizPreferences;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -82,4 +125,5 @@ export const DEFAULT_SETTINGS: Settings = {
   toneColors: true,
   autoplay: true,
   theme: 'light',
+  quiz: { examLength: 15, extraWriting: false, focus: 'mixed', drillLength: 10, syncReviews: true },
 };

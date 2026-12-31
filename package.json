@@ -1,6 +1,6 @@
 {
   "name": "hskeane",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Offline HSK 3.0 vocabulary trainer for levels 1 to 5",
   "license": "MIT",
@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "build:hsk3": "node scripts/build-hsk3-db.mjs",
+    "build:hsk3": "node scripts/build-hsk3-db.mjs && node scripts/build-hsk-exam-data.mjs && node scripts/build-etymology-data.mjs && node scripts/build-hanzi-font.mjs",
     "build:starter": "node scripts/build-starter.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "android:configure": "node scripts/configure-android.mjs",

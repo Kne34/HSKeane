@@ -7,6 +7,7 @@ import { planLesson, type SessionMode } from '../lib/session';
 import { statusOf } from '../lib/srs';
 import { dayKey } from '../lib/time';
 import { useNow } from '../lib/useNow';
+import { passMark, maximumScore } from '../lib/exam/build';
 import { openOverlay } from '../state/navigation';
 import { changeSettings, useApp } from '../state/store';
 
@@ -58,6 +59,29 @@ export function Learn() {
         <button type="button" className="button button-primary" onClick={() => start('lesson')} disabled={lesson.length === 0}>
           Start session
         </button>
+      </section>
+
+      <section className="booklet" aria-labelledby="booklet-title">
+        <div className="booklet-cover">
+          <Hanzi className="booklet-hanzi">汉语水平考试</Hanzi>
+          <h2 id="booklet-title">HSK Mock Exam</h2>
+          <p>
+            Level {settings.level}. Pass with {passMark(settings.level)} of {maximumScore(settings.level)}.
+          </p>
+          <ul className="booklet-parts" aria-label="Sections">
+            <li>Listening</li>
+            <li>Reading</li>
+            {settings.level > 2 ? <li>Writing</li> : null}
+          </ul>
+          <div className="booklet-actions">
+            <button type="button" className="button button-primary" onClick={() => openOverlay({ type: 'exam', mode: 'mock' })}>
+              Mock Exam
+            </button>
+            <button type="button" className="button button-outline" onClick={() => openOverlay({ type: 'exam', mode: 'practice' })}>
+              Practice Drill
+            </button>
+          </div>
+        </div>
       </section>
 
       <section className="skills" aria-labelledby="skills-title">

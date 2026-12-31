@@ -53,10 +53,12 @@ const monochrome = () => {
   );
 };
 
-const render = async (source, size, file) => {
+const render = async (source, size, file, { solid = false } = {}) => {
   const target = path.join(root, file);
   await mkdir(path.dirname(target), { recursive: true });
-  await sharp(Buffer.from(source), { density: (72 * size * 2) / VIEW }).resize(size, size).png({ compressionLevel: 9 }).toFile(target);
+  const image = sharp(Buffer.from(source), { density: (72 * size * 2) / VIEW }).resize(size, size);
+  if (solid) image.flatten({ background: PAPER }).removeAlpha();
+  await image.png({ compressionLevel: 9 }).toFile(target);
 };
 
 const write = async (source, file) => {
@@ -70,8 +72,8 @@ await write(FOREGROUND, 'assets/icon-foreground.svg');
 await write(monochrome(), 'assets/icon-monochrome.svg');
 await render(FULL, 192, 'public/icons/icon-192.png');
 await render(FULL, 512, 'public/icons/icon-512.png');
-await render(MASKABLE, 512, 'public/icons/icon-maskable-512.png');
-await render(SQUARE, 180, 'public/icons/apple-touch-icon.png');
+await render(MASKABLE, 512, 'public/icons/icon-maskable-512.png', { solid: true });
+await render(SQUARE, 180, 'public/icons/apple-touch-icon.png', { solid: true });
 
 const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 const res = 'resources/android/res';

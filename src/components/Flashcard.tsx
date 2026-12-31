@@ -7,6 +7,7 @@ import type { Rating, Word } from '../types';
 import { AudioButtons } from './Audio';
 import { Hanzi, LevelSeal, Pinyin, wordParts } from './Text';
 import { Example, ExpandableDetails, Meanings } from './WordDetails';
+import { WordOrigin } from './WordOrigin';
 
 const LABELS: Record<Rating, string> = { again: 'Again', hard: 'Hard', good: 'Good', easy: 'Easy' };
 const SWIPE_DISTANCE = 90;
@@ -123,6 +124,7 @@ export function Flashcard({ word, onRate }: { word: Word; onRate: (rating: Ratin
                 <Meanings word={word} />
                 <Example word={word} />
                 <ExpandableDetails word={word} />
+                <WordOrigin word={word} />
               </div>
             </div>
           </div>

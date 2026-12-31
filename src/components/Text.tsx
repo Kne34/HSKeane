@@ -10,8 +10,8 @@ export function Hanzi({ children, className = '' }: { children: string; classNam
   );
 }
 
-export function Pinyin({ parts, className = '' }: { parts: readonly string[]; className?: string }) {
-  const colored = useApp((state) => state.settings.toneColors);
+export function Pinyin({ parts, className = '', plain = false }: { parts: readonly string[]; className?: string; plain?: boolean }) {
+  const colored = useApp((state) => state.settings.toneColors) && !plain;
   return (
     <span lang="zh-Latn-pinyin" className={`pinyin ${className}`}>
       {parts.map((part, index) => (

@@ -3,9 +3,12 @@ import { Meter } from './components/Controls';
 import { Icon, type IconName } from './components/Icon';
 import { speech } from './lib/speech';
 import { applyTheme, handleBackButton, requestDurableStorage } from './native/shell';
+import { ExamRun } from './screens/ExamRun';
+import { ExamSetup } from './screens/ExamSetup';
 import { Learn } from './screens/Learn';
 import { Library } from './screens/Library';
 import { Progress } from './screens/Progress';
+import { Report, Review } from './screens/Report';
 import { Session } from './screens/Session';
 import { WordPage, WritePage } from './screens/WordPage';
 import { openTab, startNavigation, useNavigation, type Overlay, type Tab } from './state/navigation';
@@ -70,9 +73,13 @@ export function App() {
 function OverlayView({ overlay }: { overlay: Overlay }) {
   const byId = useApp((state) => state.byId);
   if (overlay.type === 'session') return <Session key={overlay.seed} mode={overlay.mode} />;
+  if (overlay.type === 'exam') return <ExamSetup initialMode={overlay.mode} {...(overlay.scope ? { initialScope: overlay.scope } : {})} />;
+  if (overlay.type === 'run') return <ExamRun key={overlay.seed} config={overlay.config} />;
+  if (overlay.type === 'report') return <Report key={overlay.id} id={overlay.id} />;
+  if (overlay.type === 'review') return <Review id={overlay.id} only={overlay.only} />;
   const word = byId.get(overlay.id);
   if (!word) return null;
-  return overlay.type === 'word' ? <WordPage word={word} /> : <WritePage word={word} />;
+  return overlay.type === 'word' ? <WordPage word={word} /> : <WritePage word={word} position={overlay.position ?? 0} />;
 }
 
 function Opening({ failed }: { failed: boolean }) {

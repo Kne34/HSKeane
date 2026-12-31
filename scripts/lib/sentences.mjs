@@ -9,7 +9,7 @@ const PUNCTUATION = { '，': ',', '。': '.', '？': '?', '！': '!', '、': ','
 const NAMES = ['汤姆', '玛丽', '约翰', '杰克', '汤米', '鲍勃', '比尔', '肯', '迈克', '露西', '爱丽丝', '南希', '吉姆', '简', '波士顿', '布莱恩', '乔治', '珍'];
 
 const UNSUITABLE =
-  /\b(sex\w*|naked|nude|rape\w*|murder\w*|kill\w*|suicid\w*|die[ds]?|dying|dead|death\w*|corpse|blood\w*|gun|guns|shot|shoot\w*|bomb\w*|terror\w*|weapon\w*|hell|damn\w*|bastard|idiot\w*|stupid\w*|shit|fuck\w*|bitch\w*|whore|slut|prostitut\w*|breast\w*|virgin|condom|penis|vagina|orgasm|porn\w*|gay|lesbian|homosexual\w*|nazi\w*|hitler|slave\w*|jew\w*|muslim\w*|islam\w*|christian\w*|allah|jesus|god|communis\w*|dictator\w*|taiwan\w*|tibet\w*|xinjiang|falun|protest\w*|drunk\w*|drug|drugs|heroin|cocaine|cancer|hate|hates|ugly|fat|crap|pee|poop|urin\w*|fart\w*|torture\w*|hang(?:ed)?|knife|stab\w*|divorc\w*|affair|mistress|pregnan\w*|abortion|devil|satan|algeria\w*|israel\w*|palestin\w*|esperanto|tatoeba|useless|disgusting|make love|steal|physically stronger|war)\b/i;
+  /\b(sex\w*|naked|nude|rape\w*|murder\w*|kill\w*|suicid\w*|die[ds]?|dying|dead|death\w*|corpse|blood\w*|gun|guns|shot|shoot\w*|bomb\w*|terror\w*|weapon\w*|hell|damn\w*|bastard|idiot\w*|stupid\w*|shit|fuck\w*|bitch\w*|whore|slut|prostitut\w*|breast\w*|virgin|condom|penis|vagina|orgasm|porn\w*|gay|lesbian|homosexual\w*|nazi\w*|hitler|slave\w*|jew\w*|muslim\w*|islam\w*|christian\w*|allah|jesus|god|communis\w*|dictator\w*|taiwan\w*|tibet\w*|xinjiang|falun|protest\w*|drunk\w*|drug|drugs|heroin|cocaine|cancer|hate|hates|ugly|fat|crap|pee|poop|urin\w*|fart\w*|torture\w*|hang(?:ed)?|knife|stab\w*|divorc\w*|affair|mistress|pregnan\w*|abortion|devil|satan|algeria\w*|israel\w*|palestin\w*|esperanto|tatoeba|useless|disgusting|shame\w*|ass|beautiful legs|make love|steal|physically stronger|war)\b/i;
 
 const UNSUITABLE_HANZI = /杀|死|妓|奸|性交|毒|枪|炸|恐怖|裸|上帝|耶稣|纳粹|共产|国民党|台独|法轮|习近平|毛泽东|江泽民|特朗普|奥巴马|普京|尸|鬼|混蛋|笨蛋|傻|屁|屎|尿|妈的|该死|真理子/;
 const PEOPLE = /\b(trump|obama|putin|clinton|bush|merkel|mao|chiang|xi jinping|stalin|lenin)\b/i;
@@ -67,12 +67,16 @@ const PLACES = new Set(
 const SUBJECT_LIKE = /(我|你|他|她|它|们|您|人|就|都|也|还|可|总|只|真|又|己|姆|丽|才|今天|明天|现在)$/;
 const NOUN_GROUND = /(这|那|块|扫|土|此|该|满|当|的|在|到|种|下|整|买|卖|产|落|倒|着|个|片|各|每|某|两|随|外|内|本)$/;
 
-function readInContext(char, previous, next) {
+function readInContext(char, previous, next, isVerb) {
   switch (char) {
     case '得':
-      return SUBJECT_LIKE.test(previous) || previous === '' ? 'děi' : 'de';
+      return SUBJECT_LIKE.test(previous) || !HAN.test(previous) ? 'děi' : 'de';
     case '地':
       return previous === '' || NOUN_GROUND.test(previous) || !HAN.test(next) ? 'dì' : 'de';
+    case '过':
+      return isVerb(previous) ? 'guo' : 'guò';
+    case '长':
+      return /^(得|大|高|成|出)/.test(next) ? 'zhǎng' : null;
     case '还':
       return /^(给|钱|清|债|书|我|你|他|她|了|掉)/.test(next) ? 'huán' : 'hái';
     case '着':
@@ -141,54 +145,69 @@ export class SentenceReader {
     return { tokens, fragments };
   }
 
-  read(hanzi, tokens, forced = new Map()) {
+  readTokens(hanzi, tokens, forced = new Map()) {
     const contextual = readPinyin(hanzi, { type: 'array', toneSandhi: false });
-    const parts = [];
     let cursor = 0;
-    let openQuote = false;
-    for (const [position, token] of tokens.entries()) {
+    return tokens.map((token, position) => {
       const chars = [...token];
       const slice = contextual.slice(cursor, cursor + chars.length);
       cursor += chars.length;
-      if (!HAN.test(token)) {
-        for (const char of chars) {
-          const mark = PUNCTUATION[char] ?? char;
-          if (char === '“') {
-            openQuote = true;
-            parts.push({ text: '"', glue: true });
-          } else {
-            if (char === '”') openQuote = false;
-            const last = parts[parts.length - 1];
-            if (last) last.text = last.text.trimEnd() + mark + ' ';
-          }
-        }
-        continue;
-      }
+      if (!HAN.test(token)) return { token, syllables: null };
       const official = forced.get(token) ?? this.lexicon.get(token)?.syllables;
       const single = chars.length > 1 || this.lexicon.get(token)?.ambiguous !== true;
       const usable = official && (forced.has(token) || single);
       const inContext =
-        chars.length === 1 && !forced.has(token) ? readInContext(token, tokens[position - 1] ?? '', tokens[position + 1] ?? '') : null;
+        chars.length === 1 && !forced.has(token) ? readInContext(token, tokens[position - 1] ?? '', tokens[position + 1] ?? '', (item) => this.lexicon.get(item)?.parts?.includes('verb') === true) : null;
       const syllables = inContext ? [inContext] : usable ? [...official] : foldErhua(chars, slice);
       if (NAMES.includes(token) || PLACES.has(token)) syllables[0] = capitalise(syllables[0]);
-      syllables.forEach((text, index) => {
-        const separated = index > 0 && /^[aeo]/.test(stripTones(text)) ? `'${text}` : text;
-        parts.push({ text: index === syllables.length - 1 ? `${separated} ` : separated });
-      });
-    }
-    const glued = [];
-    for (const part of parts) {
-      const last = glued[glued.length - 1];
-      if (last?.glue) glued[glued.length - 1] = { text: last.text + part.text };
-      else glued.push(part);
-    }
-    const texts = glued.map((part) => part.text);
-    texts.forEach((text, index) => {
-      if (index === 0 || /[.?!]"? $/.test(texts[index - 1])) texts[index] = capitalise(text);
+      return { token, syllables };
     });
-    texts[texts.length - 1] = texts[texts.length - 1].trimEnd();
-    return openQuote ? null : texts;
   }
+
+  read(hanzi, tokens, forced = new Map()) {
+    return layOut(this.readTokens(hanzi, tokens, forced));
+  }
+
+  ruby(hanzi, tokens, forced = new Map()) {
+    return this.readTokens(hanzi, tokens, forced).map(({ token, syllables }) => (syllables ? `${token}|${syllables.join(' ')}` : token));
+  }
+}
+
+function layOut(items) {
+  const parts = [];
+  let openQuote = false;
+  for (const { token, syllables } of items) {
+    if (!syllables) {
+      for (const char of token) {
+        const mark = PUNCTUATION[char] ?? char;
+        if (char === '“') {
+          openQuote = true;
+          parts.push({ text: '"', glue: true });
+        } else {
+          if (char === '”') openQuote = false;
+          const last = parts[parts.length - 1];
+          if (last) last.text = last.text.trimEnd() + mark + ' ';
+        }
+      }
+      continue;
+    }
+    syllables.forEach((text, index) => {
+      const separated = index > 0 && /^[aeo]/.test(stripTones(text)) ? `'${text}` : text;
+      parts.push({ text: index === syllables.length - 1 ? `${separated} ` : separated });
+    });
+  }
+  const glued = [];
+  for (const part of parts) {
+    const last = glued[glued.length - 1];
+    if (last?.glue) glued[glued.length - 1] = { text: last.text + part.text };
+    else glued.push(part);
+  }
+  const texts = glued.map((part) => part.text);
+  texts.forEach((text, index) => {
+    if (index === 0 || /[.?!]"? $/.test(texts[index - 1])) texts[index] = capitalise(text);
+  });
+  texts[texts.length - 1] = texts[texts.length - 1].trimEnd();
+  return openQuote ? null : texts;
 }
 
 const capitalise = (text) => text.replace(/\p{L}/u, (char) => char.toUpperCase());
@@ -262,6 +281,7 @@ export function pickSentence(word, byWord, reader) {
       hanzi: record.hanzi,
       pinyin: parts.join(''),
       pinyinParts: parts,
+      tokens: reader.ruby(record.hanzi, record.tokens, forced),
       english: record.english,
       source: 'tatoeba',
     };
@@ -283,7 +303,8 @@ export function patternSentence(word, reader) {
     ['了', ['le']],
   ]);
   const parts = reader.read(hanzi, pattern.tokens(word.hanzi), forced);
-  return { hanzi, pinyin: parts.join(''), pinyinParts: parts, english: pattern.english(word.hanzi), source: 'pattern' };
+  const tokens = reader.ruby(hanzi, pattern.tokens(word.hanzi), forced);
+  return { hanzi, pinyin: parts.join(''), pinyinParts: parts, tokens, english: pattern.english(word.hanzi), source: 'pattern' };
 }
 
 export function curatedSentence(word, curated, reader) {
@@ -295,7 +316,7 @@ export function curatedSentence(word, curated, reader) {
   const forced = new Map([[word.hanzi, word.syllables]]);
   for (const [token, syllables] of Object.entries(curated.readings ?? {})) forced.set(token, syllables.split(' '));
   const parts = reader.read(hanzi, tokens, forced);
-  return { hanzi, pinyin: parts.join(''), pinyinParts: parts, english: curated.english, source: 'curated' };
+  return { hanzi, pinyin: parts.join(''), pinyinParts: parts, tokens: reader.ruby(hanzi, tokens, forced), english: curated.english, source: 'curated' };
 }
 
 export const describeReading = (syllables) => syllables.map((item) => `${stripTones(item)}${toneOf(item)}`).join(' ');

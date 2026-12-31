@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AudioButtons, useVoiceStatus } from '../components/Audio';
 import { Meter, PageBar } from '../components/Controls';
 import { Flashcard } from '../components/Flashcard';
@@ -10,7 +10,7 @@ import { NORMAL_RATE, SLOW_RATE, speech } from '../lib/speech';
 import { buildLesson, buildPractice, planLesson, planPractice, repeatStep, type SessionMode, type SessionStep, type StepContext } from '../lib/session';
 import { formatDue } from '../lib/time';
 import { goBack, replaceOverlay } from '../state/navigation';
-import { getState, rateWord, recordStudy, useApp } from '../state/store';
+import { finishSession, getState, rateWord, recordStudy, useApp } from '../state/store';
 import type { Rating, Word } from '../types';
 
 function createSteps(mode: SessionMode): SessionStep[] {
@@ -25,7 +25,10 @@ function createSteps(mode: SessionMode): SessionStep[] {
   return buildPractice(planPractice(input, mode), mode, context);
 }
 
+const MODE_LABEL: Record<SessionMode, string> = { lesson: 'Lesson', flashcards: 'Flashcards', listening: 'Listening', writing: 'Writing' };
+
 export function Session({ mode }: { mode: SessionMode }) {
+  const tally = useRef({ startedAt: Date.now(), graded: 0, correct: 0, recorded: false });
   const [steps, setSteps] = useState(() => createSteps(mode));
   const [position, setPosition] = useState(0);
   const step = steps[position];
@@ -42,8 +45,33 @@ export function Session({ mode }: { mode: SessionMode }) {
     setPosition((current) => current + 1);
   };
 
+  const grade = (correct: boolean): void => {
+    tally.current.graded += 1;
+    if (correct) tally.current.correct += 1;
+  };
+
+  useEffect(() => {
+    const { startedAt, graded, correct, recorded } = tally.current;
+    if (step || recorded || studied.length === 0) return;
+    tally.current.recorded = true;
+    const finishedAt = Date.now();
+    finishSession({
+      id: `learn-${startedAt}`,
+      kind: 'learn',
+      finishedAt,
+      duration: finishedAt - startedAt,
+      level: getState().settings.level,
+      label: `HSK ${getState().settings.level} ${MODE_LABEL[mode]}`,
+      items: studied.length,
+      graded,
+      correct,
+      sections: [],
+    });
+  }, [mode, step, studied]);
+
   const rate = (word: Word, rating: Rating): void => {
     rateWord(word.id, rating);
+    grade(rating !== 'again');
     if (rating === 'again') setSteps((current) => repeatStep(current, position));
     advance();
   };
@@ -58,7 +86,7 @@ export function Session({ mode }: { mode: SessionMode }) {
       <div className="session-step" key={step.key}>
         {step.kind === 'discover' ? <Discover word={step.word} onNext={advance} /> : null}
         {step.kind === 'recall' ? <Flashcard word={step.word} onRate={(rating) => rate(step.word, rating)} /> : null}
-        {step.kind === 'quiz' ? <Quiz step={step} onNext={advance} /> : null}
+        {step.kind === 'quiz' ? <Quiz step={step} onAnswer={grade} onNext={advance} /> : null}
         {step.kind === 'write' ? <Write word={step.word} onNext={advance} /> : null}
       </div>
     </div>
@@ -96,7 +124,7 @@ function Discover({ word, onNext }: { word: Word; onNext: () => void }) {
   );
 }
 
-function Quiz({ step, onNext }: { step: Extract<SessionStep, { kind: 'quiz' }>; onNext: () => void }) {
+function Quiz({ step, onAnswer, onNext }: { step: Extract<SessionStep, { kind: 'quiz' }>; onAnswer: (correct: boolean) => void; onNext: () => void }) {
   const { word, quiz, options } = step;
   const [choice, setChoice] = useState<string | null>(null);
   const status = useVoiceStatus();
@@ -105,14 +133,13 @@ function Quiz({ step, onNext }: { step: Extract<SessionStep, { kind: 'quiz' }>; 
   const correct = choice === word.id;
 
   useEffect(() => {
-    if (!listening) return undefined;
-    const timer = window.setTimeout(() => speech.speak(word.hanzi), 250);
-    return () => window.clearTimeout(timer);
+    if (listening) speech.speak(word.hanzi);
   }, [listening, word]);
 
   const answer = (id: string): void => {
     if (answered) return;
     setChoice(id);
+    onAnswer(id === word.id);
     recordStudy(word.id);
     if (speech.available && (!listening || id !== word.id)) speech.speak(word.hanzi);
   };

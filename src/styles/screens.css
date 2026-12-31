@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  padding-top: var(--safe-top);
 }
 
 .app-main {
@@ -11,7 +12,7 @@
 
 .screen {
   height: 100%;
-  padding: calc(18px + var(--safe-top)) var(--gutter) 28px;
+  padding: 18px var(--gutter) 28px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -918,7 +919,7 @@
   align-content: center;
   gap: 18px;
   height: 100%;
-  padding: 0 40px;
+  padding: var(--safe-top) 40px var(--safe-bottom);
   text-align: center;
 }
 

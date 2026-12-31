@@ -26,6 +26,10 @@ export function WritingPad({ char, mode, replay = 0, onComplete }: WritingPadPro
     if (!element) return undefined;
     let active = true;
     let writer: HanziWriter | null = null;
+    const holdPage = (event: TouchEvent): void => {
+      if (event.cancelable) event.preventDefault();
+    };
+    if (mode !== 'watch') element.addEventListener('touchmove', holdPage, { passive: false });
     const token = (name: string): string => getComputedStyle(element).getPropertyValue(name).trim();
 
     void loadStroke(char).then((data) => {
@@ -74,6 +78,7 @@ export function WritingPad({ char, mode, replay = 0, onComplete }: WritingPadPro
 
     return () => {
       active = false;
+      element.removeEventListener('touchmove', holdPage);
       writer?.cancelQuiz();
       element.replaceChildren();
     };
@@ -81,7 +86,7 @@ export function WritingPad({ char, mode, replay = 0, onComplete }: WritingPadPro
 
   return (
     <div className="pad-block">
-      <div className="pad">
+      <div className="pad" data-mode={mode}>
         <svg className="pad-grid" viewBox="0 0 300 300" aria-hidden="true">
           <path d="M0 0 300 300M300 0 0 300" className="pad-diagonal" />
           <path d="M150 0V300M0 150H300" className="pad-cross" />

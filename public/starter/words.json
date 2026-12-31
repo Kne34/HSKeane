@@ -41,6 +41,16 @@
      "péng",
      "you."
     ],
+    "tokens": [
+     "他|tā",
+     "是|shì",
+     "我|wǒ",
+     "最|zuì",
+     "好|hǎo",
+     "的|de",
+     "朋友|péng you",
+     "。"
+    ],
     "english": "He is my best friend.",
     "source": "curated"
    }
@@ -82,6 +92,13 @@
      "huan ",
      "hē ",
      "chá."
+    ],
+    "tokens": [
+     "我|wǒ",
+     "喜欢|xǐ huan",
+     "喝|hē",
+     "茶|chá",
+     "。"
     ],
     "english": "I like drinking tea.",
     "source": "curated"
@@ -126,6 +143,13 @@
      "Zhōng",
      "wén."
     ],
+    "tokens": [
+     "我|wǒ",
+     "在|zài",
+     "学习|xué xí",
+     "中文|Zhōng wén",
+     "。"
+    ],
     "english": "I am studying Chinese.",
     "source": "curated"
    }
@@ -162,6 +186,15 @@
      "yī ",
      "bēi ",
      "shuǐ."
+    ],
+    "tokens": [
+     "请|qǐng",
+     "给|gěi",
+     "我|wǒ",
+     "一|yī",
+     "杯|bēi",
+     "水|shuǐ",
+     "。"
     ],
     "english": "Please give me a glass of water.",
     "source": "curated"
@@ -205,6 +238,13 @@
      "qì ",
      "hěn ",
      "hǎo."
+    ],
+    "tokens": [
+     "今天|jīn tiān",
+     "天气|tiān qì",
+     "很|hěn",
+     "好|hǎo",
+     "。"
     ],
     "english": "The weather is lovely today.",
     "source": "curated"
@@ -250,6 +290,14 @@
      "xìng ",
      "Wáng."
     ],
+    "tokens": [
+     "我们|wǒ men",
+     "的|de",
+     "老师|lǎo shī",
+     "姓|xìng",
+     "王|Wáng",
+     "。"
+    ],
     "english": "Our teacher's surname is Wang.",
     "source": "curated"
    }
@@ -293,6 +341,13 @@
      "gāo",
      "xìng."
     ],
+    "tokens": [
+     "认识|rèn shi",
+     "你|nǐ",
+     "很|hěn",
+     "高兴|gāo xìng",
+     "。"
+    ],
     "english": "I am very happy to meet you.",
     "source": "curated"
    }
@@ -334,6 +389,13 @@
      "diǎn ",
      "huí",
      "jiā?"
+    ],
+    "tokens": [
+     "你|nǐ",
+     "几|jǐ",
+     "点|diǎn",
+     "回家|huí jiā",
+     "？"
     ],
     "english": "What time are you going home?",
     "source": "curated"
@@ -378,6 +440,13 @@
      "bāng",
      "zhù."
     ],
+    "tokens": [
+     "谢谢|xiè xie",
+     "你|nǐ",
+     "的|de",
+     "帮助|bāng zhù",
+     "。"
+    ],
     "english": "Thank you for your help.",
     "source": "curated"
    }
@@ -414,6 +483,15 @@
      "hěn ",
      "duō ",
      "shù."
+    ],
+    "tokens": [
+     "山|shān",
+     "上|shàng",
+     "有|yǒu",
+     "很|hěn",
+     "多|duō",
+     "树|shù",
+     "。"
     ],
     "english": "There are many trees on the mountain.",
     "source": "curated"
@@ -459,6 +537,16 @@
      "kāi ",
      "le."
     ],
+    "tokens": [
+     "春天|chūn tiān",
+     "来|lái",
+     "了|le",
+     "，",
+     "花|huā",
+     "开|kāi",
+     "了|le",
+     "。"
+    ],
     "english": "Spring is here and the flowers are blooming.",
     "source": "curated"
    }
@@ -502,6 +590,13 @@
      "me ",
      "yán",
      "sè?"
+    ],
+    "tokens": [
+     "你|nǐ",
+     "喜欢|xǐ huan",
+     "什么|shén me",
+     "颜色|yán sè",
+     "？"
     ],
     "english": "What color do you like?",
     "source": "curated"
@@ -548,6 +643,14 @@
      "kāng ",
      "hěn ",
      "hǎo."
+    ],
+    "tokens": [
+     "跑步|pǎo bù",
+     "对|duì",
+     "健康|jiàn kāng",
+     "很|hěn",
+     "好|hǎo",
+     "。"
     ],
     "english": "Running is good for your health.",
     "source": "curated"
@@ -596,6 +699,14 @@
      "Hàn",
      "zì."
     ],
+    "tokens": [
+     "我|wǒ",
+     "每天|měi tiān",
+     "练习|liàn xí",
+     "写|xiě",
+     "汉字|Hàn zì",
+     "。"
+    ],
     "english": "I practice writing Chinese characters every day.",
     "source": "curated"
    }
@@ -642,6 +753,14 @@
      "lǚ",
      "xíng."
     ],
+    "tokens": [
+     "我们|wǒ men",
+     "想|xiǎng",
+     "去|qù",
+     "北京|Běi jīng",
+     "旅行|lǚ xíng",
+     "。"
+    ],
     "english": "We want to travel to Beijing.",
     "source": "curated"
    }
@@ -686,6 +805,13 @@
      "zhù ",
      "bié",
      "rén."
+    ],
+    "tokens": [
+     "他|tā",
+     "常常|cháng cháng",
+     "帮助|bāng zhù",
+     "别人|bié rén",
+     "。"
     ],
     "english": "He often helps other people.",
     "source": "curated"
@@ -734,6 +860,17 @@
      "gù",
      "shi."
     ],
+    "tokens": [
+     "爷爷|yé ye",
+     "给|gěi",
+     "我|wǒ",
+     "讲|jiǎng",
+     "了|le",
+     "一|yī",
+     "个|gè",
+     "故事|gù shi",
+     "。"
+    ],
     "english": "Grandpa told me a story.",
     "source": "curated"
    }
@@ -777,6 +914,15 @@
      "de ",
      "zhào",
      "piàn."
+    ],
+    "tokens": [
+     "这|zhè",
+     "是|shì",
+     "我|wǒ",
+     "家|jiā",
+     "的|de",
+     "照片|zhào piàn",
+     "。"
     ],
     "english": "This is a photo of my family.",
     "source": "curated"
@@ -825,6 +971,15 @@
      "zuò",
      "fàn."
     ],
+    "tokens": [
+     "她|tā",
+     "一边|yī biān",
+     "听|tīng",
+     "音乐|yīn yuè",
+     "一边|yī biān",
+     "做饭|zuò fàn",
+     "。"
+    ],
     "english": "She listens to music while she cooks.",
     "source": "curated"
    }
@@ -871,6 +1026,15 @@
      "zhēn ",
      "yuán."
     ],
+    "tokens": [
+     "今天|jīn tiān",
+     "晚上|wǎn shang",
+     "的|de",
+     "月亮|yuè liang",
+     "真|zhēn",
+     "圆|yuán",
+     "。"
+    ],
     "english": "The moon is so round tonight.",
     "source": "curated"
    }
@@ -912,6 +1076,13 @@
      "yú ",
      "tíng ",
      "le."
+    ],
+    "tokens": [
+     "雨|yǔ",
+     "终于|zhōng yú",
+     "停|tíng",
+     "了|le",
+     "。"
     ],
     "english": "The rain has finally stopped.",
     "source": "curated"
@@ -959,6 +1130,14 @@
      "hěn ",
      "ān",
      "jìng."
+    ],
+    "tokens": [
+     "这里|zhè lǐ",
+     "的|de",
+     "环境|huán jìng",
+     "很|hěn",
+     "安静|ān jìng",
+     "。"
     ],
     "english": "The surroundings here are very quiet.",
     "source": "curated"
@@ -1008,6 +1187,13 @@
      "xìng",
      "fú."
     ],
+    "tokens": [
+     "他们|tā men",
+     "一家人|yī jiā rén",
+     "很|hěn",
+     "幸福|xìng fú",
+     "。"
+    ],
     "english": "Their family is very happy.",
     "source": "curated"
    }
@@ -1056,6 +1242,14 @@
      "xìng",
      "qù."
     ],
+    "tokens": [
+     "我|wǒ",
+     "对|duì",
+     "中国|Zhōng guó",
+     "文化|wén huà",
+     "感兴趣|gǎn xìng qù",
+     "。"
+    ],
     "english": "I am interested in Chinese culture.",
     "source": "curated"
    }
@@ -1102,6 +1296,15 @@
      "jì",
      "xù."
     ],
+    "tokens": [
+     "休息|xiū xi",
+     "一会儿|yī huìr",
+     "，",
+     "我们|wǒ men",
+     "再|zài",
+     "继续|jì xù",
+     "。"
+    ],
     "english": "Let's rest a while and then continue.",
     "source": "curated"
    }
@@ -1147,6 +1350,15 @@
      "dì ",
      "kàn",
      "kan."
+    ],
+    "tokens": [
+     "他|tā",
+     "想|xiǎng",
+     "去|qù",
+     "世界|shì jiè",
+     "各地|gè dì",
+     "看看|kàn kan",
+     "。"
     ],
     "english": "He wants to see places all over the world.",
     "source": "curated"
@@ -1195,6 +1407,14 @@
      "kāi",
      "shǐ."
     ],
+    "tokens": [
+     "演出|yǎn chū",
+     "晚上|wǎn shang",
+     "七|qī",
+     "点|diǎn",
+     "开始|kāi shǐ",
+     "。"
+    ],
     "english": "The show starts at seven in the evening.",
     "source": "curated"
    }
@@ -1238,6 +1458,13 @@
      "hěn ",
      "wēn",
      "nuǎn."
+    ],
+    "tokens": [
+     "房间|fáng jiān",
+     "里|lǐ",
+     "很|hěn",
+     "温暖|wēn nuǎn",
+     "。"
     ],
     "english": "It is warm inside the room.",
     "source": "curated"
@@ -1284,6 +1511,15 @@
      "xiǎo ",
      "niǎo."
     ],
+    "tokens": [
+     "孩子|hái zi",
+     "们|men",
+     "在|zài",
+     "观察|guān chá",
+     "小|xiǎo",
+     "鸟|niǎo",
+     "。"
+    ],
     "english": "The children are watching the little birds.",
     "source": "curated"
    }
@@ -1327,6 +1563,14 @@
      "guāng ",
      "zhēn ",
      "hǎo."
+    ],
+    "tokens": [
+     "今天|jīn tiān",
+     "的|de",
+     "阳光|yáng guāng",
+     "真|zhēn",
+     "好|hǎo",
+     "。"
     ],
     "english": "The sunshine is wonderful today.",
     "source": "curated"
@@ -1373,6 +1617,14 @@
      "zhàn ",
      "ma?"
     ],
+    "tokens": [
+     "这|zhè",
+     "附近|fù jìn",
+     "有|yǒu",
+     "地铁站|dì tiě zhàn",
+     "吗|ma",
+     "？"
+    ],
     "english": "Is there a subway station near here?",
     "source": "curated"
    }
@@ -1417,6 +1669,15 @@
      "hěn ",
      "měi."
     ],
+    "tokens": [
+     "山|shān",
+     "上|shàng",
+     "的|de",
+     "风景|fēng jǐng",
+     "很|hěn",
+     "美|měi",
+     "。"
+    ],
     "english": "The view from the mountain is beautiful.",
     "source": "curated"
    }
@@ -1460,6 +1721,14 @@
      "shì ",
      "huà",
      "huàr."
+    ],
+    "tokens": [
+     "我|wǒ",
+     "的|de",
+     "兴趣|xìng qù",
+     "是|shì",
+     "画画儿|huà huàr",
+     "。"
     ],
     "english": "My hobby is drawing.",
     "source": "curated"
@@ -1507,6 +1776,14 @@
      "hé ",
      "shuǐ."
     ],
+    "tokens": [
+     "植物|zhí wù",
+     "需要|xū yào",
+     "阳光|yáng guāng",
+     "和|hé",
+     "水|shuǐ",
+     "。"
+    ],
     "english": "Plants need sunlight and water.",
     "source": "curated"
    }
@@ -1552,6 +1829,15 @@
      "hěn ",
      "xīn",
      "xiān."
+    ],
+    "tokens": [
+     "森林|sēn lín",
+     "里|lǐ",
+     "的|de",
+     "空气|kōng qì",
+     "很|hěn",
+     "新鲜|xīn xiān",
+     "。"
     ],
     "english": "The air in the forest is fresh.",
     "source": "curated"
@@ -1599,6 +1885,16 @@
      "yī",
      "shēng."
     ],
+    "tokens": [
+     "她|tā",
+     "是|shì",
+     "一|yī",
+     "名|míng",
+     "优秀|yōu xiù",
+     "的|de",
+     "医生|yī shēng",
+     "。"
+    ],
     "english": "She is an outstanding doctor.",
     "source": "curated"
    }
@@ -1643,6 +1939,13 @@
      "yào ",
      "yǒng",
      "qì."
+    ],
+    "tokens": [
+     "说|shuō",
+     "真话|zhēn huà",
+     "需要|xū yào",
+     "勇气|yǒng qì",
+     "。"
     ],
     "english": "It takes courage to tell the truth.",
     "source": "curated"
@@ -1690,6 +1993,15 @@
      "lǎo",
      "shī."
     ],
+    "tokens": [
+     "他|tā",
+     "的|de",
+     "梦想|mèng xiǎng",
+     "是|shì",
+     "当|dāng",
+     "老师|lǎo shī",
+     "。"
+    ],
     "english": "His dream is to become a teacher.",
     "source": "curated"
    }
@@ -1736,6 +2048,16 @@
      "xiāng",
      "wèi."
     ],
+    "tokens": [
+     "这|zhè",
+     "种|zhǒng",
+     "茶|chá",
+     "有|yǒu",
+     "独特|dú tè",
+     "的|de",
+     "香味|xiāng wèi",
+     "。"
+    ],
     "english": "This tea has a unique aroma.",
     "source": "curated"
    }
@@ -1780,6 +2102,16 @@
      "wǒ ",
      "zǒu ",
      "lái."
+    ],
+    "tokens": [
+     "她|tā",
+     "微笑|wēi xiào",
+     "着|zhe",
+     "向|xiàng",
+     "我|wǒ",
+     "走|zǒu",
+     "来|lái",
+     "。"
     ],
     "english": "She walked towards me with a smile.",
     "source": "curated"
@@ -1829,6 +2161,15 @@
      "wèn",
      "tí."
     ],
+    "tokens": [
+     "老师|lǎo shī",
+     "耐心|nài xīn",
+     "地|de",
+     "回答|huí dá",
+     "了|le",
+     "问题|wèn tí",
+     "。"
+    ],
     "english": "The teacher patiently answered the question.",
     "source": "curated"
    }
@@ -1871,6 +2212,13 @@
      "hěn ",
      "yōu",
      "mò."
+    ],
+    "tokens": [
+     "他|tā",
+     "说话|shuō huà",
+     "很|hěn",
+     "幽默|yōu mò",
+     "。"
     ],
     "english": "He has a humorous way of talking.",
     "source": "curated"
@@ -1917,6 +2265,15 @@
      "hěn ",
      "hǎo."
     ],
+    "tokens": [
+     "我|wǒ",
+     "爸爸|bà ba",
+     "的|de",
+     "脾气|pí qi",
+     "很|hěn",
+     "好|hǎo",
+     "。"
+    ],
     "english": "My dad has a very good temper.",
     "source": "curated"
    }
@@ -1961,6 +2318,13 @@
      "xī ",
      "shí",
      "jiān."
+    ],
+    "tokens": [
+     "我们|wǒ men",
+     "应该|yīng gāi",
+     "珍惜|zhēn xī",
+     "时间|shí jiān",
+     "。"
     ],
     "english": "We should treasure our time.",
     "source": "curated"
@@ -2009,6 +2373,14 @@
      "máo",
      "dùn."
     ],
+    "tokens": [
+     "他|tā",
+     "的|de",
+     "话|huà",
+     "前后|qián hòu",
+     "矛盾|máo dùn",
+     "。"
+    ],
     "english": "What he says is contradictory.",
     "source": "curated"
    }
@@ -2054,6 +2426,13 @@
      "kǔ ",
      "le!"
     ],
+    "tokens": [
+     "你|nǐ",
+     "工作|gōng zuò",
+     "辛苦|xīn kǔ",
+     "了|le",
+     "！"
+    ],
     "english": "You have been working hard!",
     "source": "curated"
    }
@@ -2097,6 +2476,14 @@
      "shǎo ",
      "xià",
      "yǔ."
+    ],
+    "tokens": [
+     "沙漠|shā mò",
+     "里|lǐ",
+     "很|hěn",
+     "少|shǎo",
+     "下雨|xià yǔ",
+     "。"
     ],
     "english": "It seldom rains in the desert.",
     "source": "curated"
@@ -2144,6 +2531,15 @@
      "zūn",
      "jìng ",
      "tā."
+    ],
+    "tokens": [
+     "学生|xué shēng",
+     "们|men",
+     "都|dōu",
+     "很|hěn",
+     "尊敬|zūn jìng",
+     "他|tā",
+     "。"
     ],
     "english": "The students all respect him very much.",
     "source": "curated"
@@ -2193,6 +2589,16 @@
      "chéng",
      "shì."
     ],
+    "tokens": [
+     "这|zhè",
+     "是|shì",
+     "一|yī",
+     "座|zuò",
+     "古老|gǔ lǎo",
+     "的|de",
+     "城市|chéng shì",
+     "。"
+    ],
     "english": "This is an ancient city.",
     "source": "curated"
    }
@@ -2236,6 +2642,14 @@
      "yì ",
      "hěn ",
      "shēn."
+    ],
+    "tokens": [
+     "他们|tā men",
+     "的|de",
+     "友谊|yǒu yì",
+     "很|hěn",
+     "深|shēn",
+     "。"
     ],
     "english": "Their friendship runs deep.",
     "source": "curated"

@@ -1,12 +1,18 @@
 import { useSyncExternalStore } from 'react';
+import type { RunConfig } from '../lib/exam/model';
 import type { SessionMode } from '../lib/session';
+import type { DrillScope } from '../types';
 
 export type Tab = 'learn' | 'library' | 'progress';
 
 export type Overlay =
   | { type: 'session'; mode: SessionMode; seed: number }
   | { type: 'word'; id: string }
-  | { type: 'write'; id: string };
+  | { type: 'write'; id: string; position?: number }
+  | { type: 'exam'; mode: 'mock' | 'practice'; scope?: DrillScope }
+  | { type: 'run'; config: RunConfig; seed: number }
+  | { type: 'report'; id: string }
+  | { type: 'review'; id: string; only: 'missed' | 'all' };
 
 interface NavigationState {
   tab: Tab;
@@ -15,6 +21,15 @@ interface NavigationState {
 
 let current: NavigationState = { tab: 'learn', overlays: [] };
 const listeners = new Set<() => void>();
+let leaveGuard: { depth: number; ask: () => void } | null = null;
+
+export function guardLeaving(ask: () => void): () => void {
+  const guard = { depth: current.overlays.length, ask };
+  leaveGuard = guard;
+  return () => {
+    if (leaveGuard === guard) leaveGuard = null;
+  };
+}
 
 const publish = (next: NavigationState): void => {
   current = next;
@@ -25,6 +40,11 @@ export function startNavigation(): () => void {
   window.history.replaceState(current, '');
   const onPop = (event: PopStateEvent): void => {
     const next = event.state as NavigationState | null;
+    if (leaveGuard && (next?.overlays?.length ?? 0) < leaveGuard.depth) {
+      window.history.pushState(current, '');
+      leaveGuard.ask();
+      return;
+    }
     publish(next?.tab ? next : { tab: 'learn', overlays: [] });
   };
   window.addEventListener('popstate', onPop);
@@ -55,7 +75,13 @@ export function replaceOverlay(overlay: Overlay): void {
   publish(next);
 }
 
+export const releaseGuard = (): void => {
+  leaveGuard = null;
+};
+
 export const goBack = (): void => window.history.back();
+
+export const isBusy = (): boolean => current.overlays.length > 0;
 
 const subscribe = (listener: () => void): (() => void) => {
   listeners.add(listener);

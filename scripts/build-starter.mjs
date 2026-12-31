@@ -31,6 +31,6 @@ await mkdir(outDir, { recursive: true });
 await writeFile(path.join(outDir, 'words.json'), `${JSON.stringify({ words }, null, 1)}\n`);
 await writeFile(path.join(outDir, 'strokes.json'), `${JSON.stringify(strokes)}\n`);
 const font = await fetchSource(FONT_SOURCE, { cacheDir: path.join(root, '.cache', 'hsk3'), log });
-const glyphs = new Set(words.flatMap((word) => [...word.hanzi, ...word.exampleSentence.hanzi]));
+const glyphs = new Set([...'汉语水平考试听力阅读书写象形指事会意形声', ...words.flatMap((word) => [...word.hanzi, ...word.exampleSentence.hanzi])]);
 const size = await writeHanziFont(font, glyphs, path.join(outDir, 'hanzi.woff2'));
 log(`${words.length} words, ${Object.keys(strokes).length} characters, typeface ${(size / 1024).toFixed(0)} KB`);

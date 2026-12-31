@@ -491,6 +491,12 @@
   position: absolute;
   inset: -1px;
   touch-action: none;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+}
+
+.pad[data-mode='watch'] .pad-ink {
+  touch-action: auto;
 }
 
 .pad-ink svg {

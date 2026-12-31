@@ -1,6 +1,9 @@
 import { useSyncExternalStore } from 'react';
-import { loadDataset, type Dataset, type ImportProgress } from '../data/dataset';
+import { Capacitor } from '@capacitor/core';
+import { keepDatasetOffline, loadDataset, type Dataset, type ImportProgress } from '../data/dataset';
 import { openDatabase } from '../data/db';
+import { clearSessions, readSessions, saveSession } from '../data/history';
+import type { SessionRecord, SessionSnapshot } from '../lib/exam/model';
 import { WordIndex } from '../lib/search';
 import { schedule } from '../lib/srs';
 import { dayKey } from '../lib/time';
@@ -18,6 +21,7 @@ export interface AppState {
   activity: ReadonlyMap<string, DayActivity>;
   bookmarks: ReadonlySet<string>;
   settings: Settings;
+  sessions: readonly SessionRecord[];
 }
 
 let state: AppState = {
@@ -32,6 +36,7 @@ let state: AppState = {
   activity: new Map(),
   bookmarks: new Set(),
   settings: DEFAULT_SETTINGS,
+  sessions: [],
 };
 
 const listeners = new Set<() => void>();
@@ -56,17 +61,20 @@ export async function startApp(): Promise<void> {
   update({ phase: 'loading', progress: null });
   try {
     const db = await openDatabase();
-    const [records, activity, bookmarks, settings] = await Promise.all([
+    const [records, activity, bookmarks, stored, sessions] = await Promise.all([
       db.getAll('records'),
       db.getAll('activity'),
       db.getAll('bookmarks'),
       db.get('meta', 'settings'),
+      readSessions(),
     ]);
+    const settings = stored as Partial<Settings> | undefined;
     update({
       records: new Map(records.map((record) => [record.id, record])),
       activity: new Map(activity.map((day) => [day.day, day])),
       bookmarks: new Set(bookmarks.map((item) => item.id)),
-      settings: { ...DEFAULT_SETTINGS, ...(settings as Settings | undefined) },
+      settings: { ...DEFAULT_SETTINGS, ...settings, quiz: { ...DEFAULT_SETTINGS.quiz, ...settings?.quiz } },
+      sessions,
     });
     const dataset = await loadDataset((progress) => update({ progress }));
     update({
@@ -77,6 +85,9 @@ export async function startApp(): Promise<void> {
       byId: new Map(dataset.words.map((word) => [word.id, word])),
       index: new WordIndex(dataset.words),
     });
+    if (dataset.manifest && import.meta.env.PROD && !Capacitor.isNativePlatform()) {
+      keepDatasetOffline(dataset.manifest).catch(() => undefined);
+    }
   } catch {
     update({ phase: 'failed' });
   }
@@ -114,4 +125,21 @@ export function rateWord(id: string, rating: Rating, now: number = Date.now()): 
   recordStudy(id, now);
   void openDatabase().then((db) => db.put('records', record));
   return record;
+}
+
+export function recordAnswer(id: string, correct: boolean, syncReviews: boolean, now: number = Date.now()): void {
+  const record = state.records.get(id);
+  if (syncReviews && !correct) rateWord(id, 'again', now);
+  else if (syncReviews && (!record || record.due <= now)) rateWord(id, 'good', now);
+  else recordStudy(id, now);
+}
+
+export function finishSession(record: SessionRecord, snapshot: SessionSnapshot | null = null): void {
+  update({ sessions: [record, ...state.sessions] });
+  void saveSession(record, snapshot);
+}
+
+export function clearHistory(includeLearning: boolean): void {
+  update(includeLearning ? { sessions: [], records: new Map(), activity: new Map(), bookmarks: new Set() } : { sessions: [] });
+  void clearSessions(includeLearning);
 }

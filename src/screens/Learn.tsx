@@ -1,0 +1,92 @@
+import { useMemo } from 'react';
+import { VoiceNotice } from '../components/Audio';
+import { LevelPicker, Meter } from '../components/Controls';
+import { Icon } from '../components/Icon';
+import { Hanzi } from '../components/Text';
+import { planLesson, type SessionMode } from '../lib/session';
+import { statusOf } from '../lib/srs';
+import { dayKey } from '../lib/time';
+import { useNow } from '../lib/useNow';
+import { openOverlay } from '../state/navigation';
+import { changeSettings, useApp } from '../state/store';
+
+const start = (mode: SessionMode): void => openOverlay({ type: 'session', mode, seed: Date.now() });
+
+export function Learn() {
+  const now = useNow();
+  const words = useApp((state) => state.words);
+  const records = useApp((state) => state.records);
+  const activity = useApp((state) => state.activity);
+  const settings = useApp((state) => state.settings);
+  const source = useApp((state) => state.source);
+
+  const plan = useMemo(
+    () => planLesson({ words, records, level: settings.level, size: settings.sessionSize, now }),
+    [words, records, settings.level, settings.sessionSize, now],
+  );
+  const dueCount = useMemo(() => [...records.values()].filter((record) => statusOf(record, now) === 'due').length, [records, now]);
+  const studied = activity.get(dayKey(now))?.wordIds.length ?? 0;
+  const lesson = [...plan.review, ...plan.fresh];
+
+  return (
+    <div className="screen learn">
+      <header className="masthead">
+        <h1>HSKeane</h1>
+        <p className="masthead-goal">
+          <strong>{studied}</strong> of {settings.dailyGoal} words today
+        </p>
+      </header>
+      <Meter value={studied} total={settings.dailyGoal} label="Daily word goal" />
+
+      <LevelPicker value={settings.level} onChange={(level) => changeSettings({ level })} />
+
+      <section className="lesson" aria-labelledby="lesson-title">
+        <div className="lesson-head">
+          <h2 id="lesson-title">Next session</h2>
+          <div className="chips">
+            {plan.fresh.length > 0 ? <span className="chip">{plan.fresh.length} new</span> : null}
+            {plan.review.length > 0 ? <span className="chip chip-warm">{plan.review.length} to review</span> : null}
+          </div>
+        </div>
+        <ul className="lesson-words" aria-label="Words in this session">
+          {lesson.map((word) => (
+            <li key={word.id}>
+              <Hanzi>{word.hanzi}</Hanzi>
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="button button-primary" onClick={() => start('lesson')} disabled={lesson.length === 0}>
+          Start session
+        </button>
+      </section>
+
+      <section className="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title" className="section-label">
+          Practice one skill
+        </h2>
+        <button type="button" className="row" onClick={() => start('flashcards')} disabled={records.size === 0}>
+          <span className="row-title">Flashcards</span>
+          <span className="row-detail">{records.size === 0 ? 'After your first session' : dueCount > 0 ? `${dueCount} due` : 'Nothing due'}</span>
+          <Icon name="forward" size={18} />
+        </button>
+        <button type="button" className="row" onClick={() => start('listening')}>
+          <span className="row-title">Listening</span>
+          <span className="row-detail">Hear it, choose it</span>
+          <Icon name="forward" size={18} />
+        </button>
+        <button type="button" className="row" onClick={() => start('writing')}>
+          <span className="row-title">Writing</span>
+          <span className="row-detail">Stroke by stroke</span>
+          <Icon name="forward" size={18} />
+        </button>
+      </section>
+
+      <VoiceNotice />
+      {source === 'starter' ? (
+        <div className="notice" role="status">
+          <p>You are using the 50 word starter pack. Run the dataset build to add all five levels.</p>
+        </div>
+      ) : null}
+    </div>
+  );
+}

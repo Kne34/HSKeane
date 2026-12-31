@@ -1,0 +1,9 @@
+node_modules/
+dist/
+android/
+public/data/
+.cache/
+coverage/
+*.apk
+*.log
+.DS_Store

@@ -1,0 +1,58 @@
+:root {
+  --paper: #faf7f2;
+  --paper-deep: #f4efe6;
+  --surface: #fffdf9;
+  --line: #e5ddd0;
+  --line-strong: #cfc4b2;
+  --ink: #1f1d1a;
+  --ink-soft: #635c52;
+  --jade: #2b6a5b;
+  --jade-press: #235749;
+  --jade-wash: #e6eee9;
+  --terracotta: #b84a39;
+  --terracotta-wash: #f7e9e4;
+  --on-accent: #fffdf9;
+  --outline: #e3dacb;
+  --grid-line: rgb(184 74 57 / 34%);
+  --tone-1: #a63f30;
+  --tone-2: #2b6a5b;
+  --tone-3: #8a6212;
+  --tone-4: #46547f;
+  --tone-5: #756c60;
+
+  --serif: 'HSKeane Serif', 'Noto Serif', Georgia, serif;
+  --sans: 'HSKeane Sans', Roboto, 'HSKeane Kai', 'HSKeane Kai Starter', system-ui, sans-serif;
+  --kai: 'HSKeane Kai', 'HSKeane Kai Starter', 'Kaiti SC', KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', 'Noto Sans CJK SC', serif;
+
+  --gutter: 20px;
+  --radius: 6px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --paper: #191816;
+  --paper-deep: #1f1d1a;
+  --surface: #23211e;
+  --line: #38342e;
+  --line-strong: #544e45;
+  --ink: #efeae0;
+  --ink-soft: #b3a999;
+  --jade: #7fb8a6;
+  --jade-press: #93c7b6;
+  --jade-wash: #25352f;
+  --terracotta: #dd8673;
+  --terracotta-wash: #3a2722;
+  --on-accent: #191816;
+  --outline: #3d3932;
+  --grid-line: rgb(221 134 115 / 32%);
+  --tone-1: #e08d7c;
+  --tone-2: #7fb8a6;
+  --tone-3: #d3a94f;
+  --tone-4: #a3b1da;
+  --tone-5: #b3a999;
+
+  color-scheme: dark;
+}

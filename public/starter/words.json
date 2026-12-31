@@ -1,0 +1,2245 @@
+{
+ "words": [
+  {
+   "id": "朋友_peng2_you5",
+   "hskLevel": 1,
+   "hanzi": "朋友",
+   "pinyin": "péng you",
+   "pinyinPlain": "peng you",
+   "tones": [
+    2,
+    5
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "friend"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "朋",
+     "pinyin": "péng",
+     "meaning": "friend"
+    },
+    {
+     "char": "友",
+     "pinyin": "yǒu",
+     "meaning": "friend"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "他是我最好的朋友。",
+    "pinyin": "Tā shì wǒ zuì hǎo de péngyou.",
+    "pinyinParts": [
+     "Tā ",
+     "shì ",
+     "wǒ ",
+     "zuì ",
+     "hǎo ",
+     "de ",
+     "péng",
+     "you."
+    ],
+    "english": "He is my best friend.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "喜欢_xi3_huan5",
+   "hskLevel": 1,
+   "hanzi": "喜欢",
+   "pinyin": "xǐ huan",
+   "pinyinPlain": "xi huan",
+   "tones": [
+    3,
+    5
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "to like; to be fond of"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "喜",
+     "pinyin": "xǐ",
+     "meaning": "happy; joy"
+    },
+    {
+     "char": "欢",
+     "pinyin": "huān",
+     "meaning": "joyous"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "我喜欢喝茶。",
+    "pinyin": "Wǒ xǐhuan hē chá.",
+    "pinyinParts": [
+     "Wǒ ",
+     "xǐ",
+     "huan ",
+     "hē ",
+     "chá."
+    ],
+    "english": "I like drinking tea.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "学习_xue2_xi2",
+   "hskLevel": 1,
+   "hanzi": "学习",
+   "pinyin": "xué xí",
+   "pinyinPlain": "xue xi",
+   "tones": [
+    2,
+    2
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "to study; to learn"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "学",
+     "pinyin": "xué",
+     "meaning": "learning, knowledge, science"
+    },
+    {
+     "char": "习",
+     "pinyin": "xí",
+     "meaning": "to study, to practice; habit"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "我在学习中文。",
+    "pinyin": "Wǒ zài xuéxí Zhōngwén.",
+    "pinyinParts": [
+     "Wǒ ",
+     "zài ",
+     "xué",
+     "xí ",
+     "Zhōng",
+     "wén."
+    ],
+    "english": "I am studying Chinese.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "水_shui3",
+   "hskLevel": 1,
+   "hanzi": "水",
+   "pinyin": "shuǐ",
+   "pinyinPlain": "shui",
+   "tones": [
+    3
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "water"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "水",
+     "pinyin": "shuǐ",
+     "meaning": "water, liquid, lotion, juice"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "请给我一杯水。",
+    "pinyin": "Qǐng gěi wǒ yī bēi shuǐ.",
+    "pinyinParts": [
+     "Qǐng ",
+     "gěi ",
+     "wǒ ",
+     "yī ",
+     "bēi ",
+     "shuǐ."
+    ],
+    "english": "Please give me a glass of water.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "今天_jin1_tian1",
+   "hskLevel": 1,
+   "hanzi": "今天",
+   "pinyin": "jīn tiān",
+   "pinyinPlain": "jin tian",
+   "tones": [
+    1,
+    1
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "today"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "今",
+     "pinyin": "jīn",
+     "meaning": "modern, current; today, now"
+    },
+    {
+     "char": "天",
+     "pinyin": "tiān",
+     "meaning": "sky, heaven; god, celestial"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "今天天气很好。",
+    "pinyin": "Jīntiān tiānqì hěn hǎo.",
+    "pinyinParts": [
+     "Jīn",
+     "tiān ",
+     "tiān",
+     "qì ",
+     "hěn ",
+     "hǎo."
+    ],
+    "english": "The weather is lovely today.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "老师_lao3_shi1",
+   "hskLevel": 1,
+   "hanzi": "老师",
+   "pinyin": "lǎo shī",
+   "pinyinPlain": "lao shi",
+   "tones": [
+    3,
+    1
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "teacher"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "老",
+     "pinyin": "lǎo",
+     "meaning": "old"
+    },
+    {
+     "char": "师",
+     "pinyin": "shī",
+     "meaning": "teacher; master"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "我们的老师姓王。",
+    "pinyin": "Wǒmen de lǎoshī xìng Wáng.",
+    "pinyinParts": [
+     "Wǒ",
+     "men ",
+     "de ",
+     "lǎo",
+     "shī ",
+     "xìng ",
+     "Wáng."
+    ],
+    "english": "Our teacher's surname is Wang.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "高兴_gao1_xing4",
+   "hskLevel": 1,
+   "hanzi": "高兴",
+   "pinyin": "gāo xìng",
+   "pinyinPlain": "gao xing",
+   "tones": [
+    1,
+    4
+   ],
+   "partOfSpeech": [
+    "adjective"
+   ],
+   "meanings": [
+    "happy; glad"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "高",
+     "pinyin": "gāo",
+     "meaning": "tall, lofty; high, elevated"
+    },
+    {
+     "char": "兴",
+     "pinyin": "xìng",
+     "meaning": "to thrive, to prosper, to flourish"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "认识你很高兴。",
+    "pinyin": "Rènshi nǐ hěn gāoxìng.",
+    "pinyinParts": [
+     "Rèn",
+     "shi ",
+     "nǐ ",
+     "hěn ",
+     "gāo",
+     "xìng."
+    ],
+    "english": "I am very happy to meet you.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "回家_hui2_jia1",
+   "hskLevel": 1,
+   "hanzi": "回家",
+   "pinyin": "huí jiā",
+   "pinyinPlain": "hui jia",
+   "tones": [
+    2,
+    1
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "to go home"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "回",
+     "pinyin": "huí",
+     "meaning": "to return, to turn around; a time"
+    },
+    {
+     "char": "家",
+     "pinyin": "jiā",
+     "meaning": "house, home, residence; family"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "你几点回家？",
+    "pinyin": "Nǐ jǐ diǎn huíjiā?",
+    "pinyinParts": [
+     "Nǐ ",
+     "jǐ ",
+     "diǎn ",
+     "huí",
+     "jiā?"
+    ],
+    "english": "What time are you going home?",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "谢谢_xie4_xie5",
+   "hskLevel": 1,
+   "hanzi": "谢谢",
+   "pinyin": "xiè xie",
+   "pinyinPlain": "xie xie",
+   "tones": [
+    4,
+    5
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "thank you; to thank"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "谢",
+     "pinyin": "xiè",
+     "meaning": "to thank"
+    },
+    {
+     "char": "谢",
+     "pinyin": "xiè",
+     "meaning": "to thank"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "谢谢你的帮助。",
+    "pinyin": "Xièxie nǐ de bāngzhù.",
+    "pinyinParts": [
+     "Xiè",
+     "xie ",
+     "nǐ ",
+     "de ",
+     "bāng",
+     "zhù."
+    ],
+    "english": "Thank you for your help.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "山_shan1",
+   "hskLevel": 1,
+   "hanzi": "山",
+   "pinyin": "shān",
+   "pinyinPlain": "shan",
+   "tones": [
+    1
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "mountain; hill"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "山",
+     "pinyin": "shān",
+     "meaning": "mountain, hill, peak"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "山上有很多树。",
+    "pinyin": "Shān shàng yǒu hěn duō shù.",
+    "pinyinParts": [
+     "Shān ",
+     "shàng ",
+     "yǒu ",
+     "hěn ",
+     "duō ",
+     "shù."
+    ],
+    "english": "There are many trees on the mountain.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "春天_chun1_tian1",
+   "hskLevel": 2,
+   "hanzi": "春天",
+   "pinyin": "chūn tiān",
+   "pinyinPlain": "chun tian",
+   "tones": [
+    1,
+    1
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "spring (season)"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "春",
+     "pinyin": "chūn",
+     "meaning": "spring"
+    },
+    {
+     "char": "天",
+     "pinyin": "tiān",
+     "meaning": "sky, heaven; god, celestial"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "春天来了，花开了。",
+    "pinyin": "Chūntiān lái le, huā kāi le.",
+    "pinyinParts": [
+     "Chūn",
+     "tiān ",
+     "lái ",
+     "le, ",
+     "huā ",
+     "kāi ",
+     "le."
+    ],
+    "english": "Spring is here and the flowers are blooming.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "颜色_yan2_se4",
+   "hskLevel": 2,
+   "hanzi": "颜色",
+   "pinyin": "yán sè",
+   "pinyinPlain": "yan se",
+   "tones": [
+    2,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "color"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "颜",
+     "pinyin": "yán",
+     "meaning": "face, facial appearance"
+    },
+    {
+     "char": "色",
+     "pinyin": "sè",
+     "meaning": "color; look"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "你喜欢什么颜色？",
+    "pinyin": "Nǐ xǐhuan shénme yánsè?",
+    "pinyinParts": [
+     "Nǐ ",
+     "xǐ",
+     "huan ",
+     "shén",
+     "me ",
+     "yán",
+     "sè?"
+    ],
+    "english": "What color do you like?",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "健康_jian4_kang1",
+   "hskLevel": 2,
+   "hanzi": "健康",
+   "pinyin": "jiàn kāng",
+   "pinyinPlain": "jian kang",
+   "tones": [
+    4,
+    1
+   ],
+   "partOfSpeech": [
+    "adjective",
+    "noun"
+   ],
+   "meanings": [
+    "health",
+    "healthy"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "健",
+     "pinyin": "jiàn",
+     "meaning": "strong, robust, healthy; strength"
+    },
+    {
+     "char": "康",
+     "pinyin": "kāng",
+     "meaning": "health; peace, quiet"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "跑步对健康很好。",
+    "pinyin": "Pǎobù duì jiànkāng hěn hǎo.",
+    "pinyinParts": [
+     "Pǎo",
+     "bù ",
+     "duì ",
+     "jiàn",
+     "kāng ",
+     "hěn ",
+     "hǎo."
+    ],
+    "english": "Running is good for your health.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "练习_lian4_xi2",
+   "hskLevel": 2,
+   "hanzi": "练习",
+   "pinyin": "liàn xí",
+   "pinyinPlain": "lian xi",
+   "tones": [
+    4,
+    2
+   ],
+   "partOfSpeech": [
+    "verb",
+    "noun"
+   ],
+   "meanings": [
+    "to practice",
+    "exercise; drill"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "练",
+     "pinyin": "liàn",
+     "meaning": "to drill, to exercise; to practice, to train"
+    },
+    {
+     "char": "习",
+     "pinyin": "xí",
+     "meaning": "to study, to practice; habit"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "我每天练习写汉字。",
+    "pinyin": "Wǒ měitiān liànxí xiě Hànzì.",
+    "pinyinParts": [
+     "Wǒ ",
+     "měi",
+     "tiān ",
+     "liàn",
+     "xí ",
+     "xiě ",
+     "Hàn",
+     "zì."
+    ],
+    "english": "I practice writing Chinese characters every day.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "旅行_lv3_xing2",
+   "hskLevel": 2,
+   "hanzi": "旅行",
+   "pinyin": "lǚ xíng",
+   "pinyinPlain": "lu xing",
+   "tones": [
+    3,
+    2
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "to travel",
+    "journey; trip"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "旅",
+     "pinyin": "lǚ",
+     "meaning": "journey, trip; to travel"
+    },
+    {
+     "char": "行",
+     "pinyin": "xíng",
+     "meaning": "to go, to walk, to move; professional"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "我们想去北京旅行。",
+    "pinyin": "Wǒmen xiǎng qù Běijīng lǚxíng.",
+    "pinyinParts": [
+     "Wǒ",
+     "men ",
+     "xiǎng ",
+     "qù ",
+     "Běi",
+     "jīng ",
+     "lǚ",
+     "xíng."
+    ],
+    "english": "We want to travel to Beijing.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "帮助_bang1_zhu4",
+   "hskLevel": 2,
+   "hanzi": "帮助",
+   "pinyin": "bāng zhù",
+   "pinyinPlain": "bang zhu",
+   "tones": [
+    1,
+    4
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "assistance; aid",
+    "to help; to assist"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "帮",
+     "pinyin": "bāng",
+     "meaning": "to help, to assist; to support, to defend"
+    },
+    {
+     "char": "助",
+     "pinyin": "zhù",
+     "meaning": "to help, to aid, to assist"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "他常常帮助别人。",
+    "pinyin": "Tā chángcháng bāngzhù biérén.",
+    "pinyinParts": [
+     "Tā ",
+     "cháng",
+     "cháng ",
+     "bāng",
+     "zhù ",
+     "bié",
+     "rén."
+    ],
+    "english": "He often helps other people.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "故事_gu4_shi5",
+   "hskLevel": 2,
+   "hanzi": "故事",
+   "pinyin": "gù shi",
+   "pinyinPlain": "gu shi",
+   "tones": [
+    4,
+    5
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "story"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "故",
+     "pinyin": "gù",
+     "meaning": "reason, cause; happening, instance"
+    },
+    {
+     "char": "事",
+     "pinyin": "shì",
+     "meaning": "affair, matter, business; to serve"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "爷爷给我讲了一个故事。",
+    "pinyin": "Yéye gěi wǒ jiǎng le yī gè gùshi.",
+    "pinyinParts": [
+     "Yé",
+     "ye ",
+     "gěi ",
+     "wǒ ",
+     "jiǎng ",
+     "le ",
+     "yī ",
+     "gè ",
+     "gù",
+     "shi."
+    ],
+    "english": "Grandpa told me a story.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "照片_zhao4_pian4",
+   "hskLevel": 2,
+   "hanzi": "照片",
+   "pinyin": "zhào piàn",
+   "pinyinPlain": "zhao pian",
+   "tones": [
+    4,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "photo; picture"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "照",
+     "pinyin": "zhào",
+     "meaning": "to shine, to reflect, to illuminate"
+    },
+    {
+     "char": "片",
+     "pinyin": "piàn",
+     "meaning": "slice, splinter; page, strip"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "这是我家的照片。",
+    "pinyin": "Zhè shì wǒ jiā de zhàopiàn.",
+    "pinyinParts": [
+     "Zhè ",
+     "shì ",
+     "wǒ ",
+     "jiā ",
+     "de ",
+     "zhào",
+     "piàn."
+    ],
+    "english": "This is a photo of my family.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "音乐_yin1_yue4",
+   "hskLevel": 2,
+   "hanzi": "音乐",
+   "pinyin": "yīn yuè",
+   "pinyinPlain": "yin yue",
+   "tones": [
+    1,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "music"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "音",
+     "pinyin": "yīn",
+     "meaning": "sound, tone, pitch, pronunciation"
+    },
+    {
+     "char": "乐",
+     "pinyin": "yuè",
+     "meaning": "cheerful, happy, laughing; music"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "她一边听音乐一边做饭。",
+    "pinyin": "Tā yībiān tīng yīnyuè yībiān zuòfàn.",
+    "pinyinParts": [
+     "Tā ",
+     "yī",
+     "biān ",
+     "tīng ",
+     "yīn",
+     "yuè ",
+     "yī",
+     "biān ",
+     "zuò",
+     "fàn."
+    ],
+    "english": "She listens to music while she cooks.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "月亮_yue4_liang5",
+   "hskLevel": 2,
+   "hanzi": "月亮",
+   "pinyin": "yuè liang",
+   "pinyinPlain": "yue liang",
+   "tones": [
+    4,
+    5
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "the moon"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "月",
+     "pinyin": "yuè",
+     "meaning": "moon; month"
+    },
+    {
+     "char": "亮",
+     "pinyin": "liàng",
+     "meaning": "bright, brilliant, radiant, light"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "今天晚上的月亮真圆。",
+    "pinyin": "Jīntiān wǎnshang de yuèliang zhēn yuán.",
+    "pinyinParts": [
+     "Jīn",
+     "tiān ",
+     "wǎn",
+     "shang ",
+     "de ",
+     "yuè",
+     "liang ",
+     "zhēn ",
+     "yuán."
+    ],
+    "english": "The moon is so round tonight.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "终于_zhong1_yu2",
+   "hskLevel": 3,
+   "hanzi": "终于",
+   "pinyin": "zhōng yú",
+   "pinyinPlain": "zhong yu",
+   "tones": [
+    1,
+    2
+   ],
+   "partOfSpeech": [
+    "adverb"
+   ],
+   "meanings": [
+    "finally; at last"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "终",
+     "pinyin": "zhōng",
+     "meaning": "end; finally, in the end"
+    },
+    {
+     "char": "于",
+     "pinyin": "yú",
+     "meaning": "at; in; than"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "雨终于停了。",
+    "pinyin": "Yǔ zhōngyú tíng le.",
+    "pinyinParts": [
+     "Yǔ ",
+     "zhōng",
+     "yú ",
+     "tíng ",
+     "le."
+    ],
+    "english": "The rain has finally stopped.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "环境_huan2_jing4",
+   "hskLevel": 3,
+   "hanzi": "环境",
+   "pinyin": "huán jìng",
+   "pinyinPlain": "huan jing",
+   "tones": [
+    2,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "environment",
+    "circumstances",
+    "surroundings"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "环",
+     "pinyin": "huán",
+     "meaning": "bracelet, ring; to surround, to loop"
+    },
+    {
+     "char": "境",
+     "pinyin": "jìng",
+     "meaning": "boundary, frontier; area, region"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "这里的环境很安静。",
+    "pinyin": "Zhèlǐ de huánjìng hěn ānjìng.",
+    "pinyinParts": [
+     "Zhè",
+     "lǐ ",
+     "de ",
+     "huán",
+     "jìng ",
+     "hěn ",
+     "ān",
+     "jìng."
+    ],
+    "english": "The surroundings here are very quiet.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "幸福_xing4_fu2",
+   "hskLevel": 3,
+   "hanzi": "幸福",
+   "pinyin": "xìng fú",
+   "pinyinPlain": "xing fu",
+   "tones": [
+    4,
+    2
+   ],
+   "partOfSpeech": [
+    "adjective",
+    "noun"
+   ],
+   "meanings": [
+    "happiness",
+    "happy",
+    "blessed"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "幸",
+     "pinyin": "xìng",
+     "meaning": "favor, fortune, luck"
+    },
+    {
+     "char": "福",
+     "pinyin": "fú",
+     "meaning": "happiness, good fortune, blessings"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "他们一家人很幸福。",
+    "pinyin": "Tāmen yījiārén hěn xìngfú.",
+    "pinyinParts": [
+     "Tā",
+     "men ",
+     "yī",
+     "jiā",
+     "rén ",
+     "hěn ",
+     "xìng",
+     "fú."
+    ],
+    "english": "Their family is very happy.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "文化_wen2_hua4",
+   "hskLevel": 3,
+   "hanzi": "文化",
+   "pinyin": "wén huà",
+   "pinyinPlain": "wen hua",
+   "tones": [
+    2,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "culture",
+    "civilization",
+    "cultural"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "文",
+     "pinyin": "wén",
+     "meaning": "culture, literature, writing"
+    },
+    {
+     "char": "化",
+     "pinyin": "huà",
+     "meaning": "to change, to convert, to reform; -ize"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "我对中国文化感兴趣。",
+    "pinyin": "Wǒ duì Zhōngguó wénhuà gǎnxìngqù.",
+    "pinyinParts": [
+     "Wǒ ",
+     "duì ",
+     "Zhōng",
+     "guó ",
+     "wén",
+     "huà ",
+     "gǎn",
+     "xìng",
+     "qù."
+    ],
+    "english": "I am interested in Chinese culture.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "继续_ji4_xu4",
+   "hskLevel": 3,
+   "hanzi": "继续",
+   "pinyin": "jì xù",
+   "pinyinPlain": "ji xu",
+   "tones": [
+    4,
+    4
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "to continue"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "继",
+     "pinyin": "jì",
+     "meaning": "to continue, to carry on"
+    },
+    {
+     "char": "续",
+     "pinyin": "xù",
+     "meaning": "continuous, serial"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "休息一会儿，我们再继续。",
+    "pinyin": "Xiūxi yīhuìr, wǒmen zài jìxù.",
+    "pinyinParts": [
+     "Xiū",
+     "xi ",
+     "yī",
+     "huìr, ",
+     "wǒ",
+     "men ",
+     "zài ",
+     "jì",
+     "xù."
+    ],
+    "english": "Let's rest a while and then continue.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "世界_shi4_jie4",
+   "hskLevel": 3,
+   "hanzi": "世界",
+   "pinyin": "shì jiè",
+   "pinyinPlain": "shi jie",
+   "tones": [
+    4,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "world"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "世",
+     "pinyin": "shì",
+     "meaning": "generation, era, age; world"
+    },
+    {
+     "char": "界",
+     "pinyin": "jiè",
+     "meaning": "boundary, limit; domain; society, the world"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "他想去世界各地看看。",
+    "pinyin": "Tā xiǎng qù shìjiè gèdì kànkan.",
+    "pinyinParts": [
+     "Tā ",
+     "xiǎng ",
+     "qù ",
+     "shì",
+     "jiè ",
+     "gè",
+     "dì ",
+     "kàn",
+     "kan."
+    ],
+    "english": "He wants to see places all over the world.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "演出_yan3_chu1",
+   "hskLevel": 3,
+   "hanzi": "演出",
+   "pinyin": "yǎn chū",
+   "pinyinPlain": "yan chu",
+   "tones": [
+    3,
+    1
+   ],
+   "partOfSpeech": [
+    "verb",
+    "noun"
+   ],
+   "meanings": [
+    "performance; show",
+    "to perform"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "演",
+     "pinyin": "yǎn",
+     "meaning": "to perform, to act, to put on a play"
+    },
+    {
+     "char": "出",
+     "pinyin": "chū",
+     "meaning": "to go out, to send out; stand; produce"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "演出晚上七点开始。",
+    "pinyin": "Yǎnchū wǎnshang qī diǎn kāishǐ.",
+    "pinyinParts": [
+     "Yǎn",
+     "chū ",
+     "wǎn",
+     "shang ",
+     "qī ",
+     "diǎn ",
+     "kāi",
+     "shǐ."
+    ],
+    "english": "The show starts at seven in the evening.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "温暖_wen1_nuan3",
+   "hskLevel": 3,
+   "hanzi": "温暖",
+   "pinyin": "wēn nuǎn",
+   "pinyinPlain": "wen nuan",
+   "tones": [
+    1,
+    3
+   ],
+   "partOfSpeech": [
+    "adjective",
+    "verb"
+   ],
+   "meanings": [
+    "warm"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "温",
+     "pinyin": "wēn",
+     "meaning": "warm, lukewarm"
+    },
+    {
+     "char": "暖",
+     "pinyin": "nuǎn",
+     "meaning": "warm, genial"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "房间里很温暖。",
+    "pinyin": "Fángjiān lǐ hěn wēnnuǎn.",
+    "pinyinParts": [
+     "Fáng",
+     "jiān ",
+     "lǐ ",
+     "hěn ",
+     "wēn",
+     "nuǎn."
+    ],
+    "english": "It is warm inside the room.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "观察_guan1_cha2",
+   "hskLevel": 3,
+   "hanzi": "观察",
+   "pinyin": "guān chá",
+   "pinyinPlain": "guan cha",
+   "tones": [
+    1,
+    2
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "to observe; to watch closely"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "观",
+     "pinyin": "guān",
+     "meaning": "to observe, to spectate; appearance, view"
+    },
+    {
+     "char": "察",
+     "pinyin": "chá",
+     "meaning": "to examine, to investigate, to observe"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "孩子们在观察小鸟。",
+    "pinyin": "Háizi men zài guānchá xiǎo niǎo.",
+    "pinyinParts": [
+     "Hái",
+     "zi ",
+     "men ",
+     "zài ",
+     "guān",
+     "chá ",
+     "xiǎo ",
+     "niǎo."
+    ],
+    "english": "The children are watching the little birds.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "阳光_yang2_guang1",
+   "hskLevel": 3,
+   "hanzi": "阳光",
+   "pinyin": "yáng guāng",
+   "pinyinPlain": "yang guang",
+   "tones": [
+    2,
+    1
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "sunshine"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "阳",
+     "pinyin": "yáng",
+     "meaning": "the male principle; bright, sunny"
+    },
+    {
+     "char": "光",
+     "pinyin": "guāng",
+     "meaning": "light; bright, brilliant; only, merely"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "今天的阳光真好。",
+    "pinyin": "Jīntiān de yángguāng zhēn hǎo.",
+    "pinyinParts": [
+     "Jīn",
+     "tiān ",
+     "de ",
+     "yáng",
+     "guāng ",
+     "zhēn ",
+     "hǎo."
+    ],
+    "english": "The sunshine is wonderful today.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "附近_fu4_jin4",
+   "hskLevel": 4,
+   "hanzi": "附近",
+   "pinyin": "fù jìn",
+   "pinyinPlain": "fu jin",
+   "tones": [
+    4,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "nearby; the area around here"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "附",
+     "pinyin": "fù",
+     "meaning": "nearby; to adhere to, to attach; to rely on"
+    },
+    {
+     "char": "近",
+     "pinyin": "jìn",
+     "meaning": "to approach; near, close; intimate"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "这附近有地铁站吗？",
+    "pinyin": "Zhè fùjìn yǒu dìtiězhàn ma?",
+    "pinyinParts": [
+     "Zhè ",
+     "fù",
+     "jìn ",
+     "yǒu ",
+     "dì",
+     "tiě",
+     "zhàn ",
+     "ma?"
+    ],
+    "english": "Is there a subway station near here?",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "风景_feng1_jing3",
+   "hskLevel": 4,
+   "hanzi": "风景",
+   "pinyin": "fēng jǐng",
+   "pinyinPlain": "feng jing",
+   "tones": [
+    1,
+    3
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "scenery; landscape"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "风",
+     "pinyin": "fēng",
+     "meaning": "wind; air; customs, manners"
+    },
+    {
+     "char": "景",
+     "pinyin": "jǐng",
+     "meaning": "scenery, view; conditions, circumstances"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "山上的风景很美。",
+    "pinyin": "Shān shàng de fēngjǐng hěn měi.",
+    "pinyinParts": [
+     "Shān ",
+     "shàng ",
+     "de ",
+     "fēng",
+     "jǐng ",
+     "hěn ",
+     "měi."
+    ],
+    "english": "The view from the mountain is beautiful.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "兴趣_xing4_qu4",
+   "hskLevel": 4,
+   "hanzi": "兴趣",
+   "pinyin": "xìng qù",
+   "pinyinPlain": "xing qu",
+   "tones": [
+    4,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "interest; hobby"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "兴",
+     "pinyin": "xìng",
+     "meaning": "to thrive, to prosper, to flourish"
+    },
+    {
+     "char": "趣",
+     "pinyin": "qù",
+     "meaning": "interest; interesting"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "我的兴趣是画画儿。",
+    "pinyin": "Wǒ de xìngqù shì huàhuàr.",
+    "pinyinParts": [
+     "Wǒ ",
+     "de ",
+     "xìng",
+     "qù ",
+     "shì ",
+     "huà",
+     "huàr."
+    ],
+    "english": "My hobby is drawing.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "植物_zhi2_wu4",
+   "hskLevel": 4,
+   "hanzi": "植物",
+   "pinyin": "zhí wù",
+   "pinyinPlain": "zhi wu",
+   "tones": [
+    2,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "plant",
+    "vegetation"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "植",
+     "pinyin": "zhí",
+     "meaning": "tree, plant; to grow"
+    },
+    {
+     "char": "物",
+     "pinyin": "wù",
+     "meaning": "thing, substance, matter; creature"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "植物需要阳光和水。",
+    "pinyin": "Zhíwù xūyào yángguāng hé shuǐ.",
+    "pinyinParts": [
+     "Zhí",
+     "wù ",
+     "xū",
+     "yào ",
+     "yáng",
+     "guāng ",
+     "hé ",
+     "shuǐ."
+    ],
+    "english": "Plants need sunlight and water.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "森林_sen1_lin2",
+   "hskLevel": 4,
+   "hanzi": "森林",
+   "pinyin": "sēn lín",
+   "pinyinPlain": "sen lin",
+   "tones": [
+    1,
+    2
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "forest"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "森",
+     "pinyin": "sēn",
+     "meaning": "forest; luxuriant vegetation"
+    },
+    {
+     "char": "林",
+     "pinyin": "lín",
+     "meaning": "forest, grove"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "森林里的空气很新鲜。",
+    "pinyin": "Sēnlín lǐ de kōngqì hěn xīnxiān.",
+    "pinyinParts": [
+     "Sēn",
+     "lín ",
+     "lǐ ",
+     "de ",
+     "kōng",
+     "qì ",
+     "hěn ",
+     "xīn",
+     "xiān."
+    ],
+    "english": "The air in the forest is fresh.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "优秀_you1_xiu4",
+   "hskLevel": 4,
+   "hanzi": "优秀",
+   "pinyin": "yōu xiù",
+   "pinyinPlain": "you xiu",
+   "tones": [
+    1,
+    4
+   ],
+   "partOfSpeech": [
+    "adjective"
+   ],
+   "meanings": [
+    "outstanding; excellent"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "优",
+     "pinyin": "yōu",
+     "meaning": "superior; elegant"
+    },
+    {
+     "char": "秀",
+     "pinyin": "xiù",
+     "meaning": "elegant, graceful, refined; flowing, luxuriant"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "她是一名优秀的医生。",
+    "pinyin": "Tā shì yī míng yōuxiù de yīshēng.",
+    "pinyinParts": [
+     "Tā ",
+     "shì ",
+     "yī ",
+     "míng ",
+     "yōu",
+     "xiù ",
+     "de ",
+     "yī",
+     "shēng."
+    ],
+    "english": "She is an outstanding doctor.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "勇气_yong3_qi4",
+   "hskLevel": 4,
+   "hanzi": "勇气",
+   "pinyin": "yǒng qì",
+   "pinyinPlain": "yong qi",
+   "tones": [
+    3,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "courage",
+    "valor"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "勇",
+     "pinyin": "yǒng",
+     "meaning": "brave, courageous, fierce"
+    },
+    {
+     "char": "气",
+     "pinyin": "qì",
+     "meaning": "air, gas; steam, vapor; anger"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "说真话需要勇气。",
+    "pinyin": "Shuō zhēnhuà xūyào yǒngqì.",
+    "pinyinParts": [
+     "Shuō ",
+     "zhēn",
+     "huà ",
+     "xū",
+     "yào ",
+     "yǒng",
+     "qì."
+    ],
+    "english": "It takes courage to tell the truth.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "梦想_meng4_xiang3",
+   "hskLevel": 4,
+   "hanzi": "梦想",
+   "pinyin": "mèng xiǎng",
+   "pinyinPlain": "meng xiang",
+   "tones": [
+    4,
+    3
+   ],
+   "partOfSpeech": [
+    "verb",
+    "noun"
+   ],
+   "meanings": [
+    "dream"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "梦",
+     "pinyin": "mèng",
+     "meaning": "dream"
+    },
+    {
+     "char": "想",
+     "pinyin": "xiǎng",
+     "meaning": "to believe, to wish for"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "他的梦想是当老师。",
+    "pinyin": "Tā de mèngxiǎng shì dāng lǎoshī.",
+    "pinyinParts": [
+     "Tā ",
+     "de ",
+     "mèng",
+     "xiǎng ",
+     "shì ",
+     "dāng ",
+     "lǎo",
+     "shī."
+    ],
+    "english": "His dream is to become a teacher.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "独特_du2_te4",
+   "hskLevel": 4,
+   "hanzi": "独特",
+   "pinyin": "dú tè",
+   "pinyinPlain": "du te",
+   "tones": [
+    2,
+    4
+   ],
+   "partOfSpeech": [
+    "adjective"
+   ],
+   "meanings": [
+    "unique; distinctive"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "独",
+     "pinyin": "dú",
+     "meaning": "alone, independent, only, single, solitary"
+    },
+    {
+     "char": "特",
+     "pinyin": "tè",
+     "meaning": "special, unique, distinguished"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "这种茶有独特的香味。",
+    "pinyin": "Zhè zhǒng chá yǒu dútè de xiāngwèi.",
+    "pinyinParts": [
+     "Zhè ",
+     "zhǒng ",
+     "chá ",
+     "yǒu ",
+     "dú",
+     "tè ",
+     "de ",
+     "xiāng",
+     "wèi."
+    ],
+    "english": "This tea has a unique aroma.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "微笑_wei1_xiao4",
+   "hskLevel": 4,
+   "hanzi": "微笑",
+   "pinyin": "wēi xiào",
+   "pinyinPlain": "wei xiao",
+   "tones": [
+    1,
+    4
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "smile"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "微",
+     "pinyin": "wēi",
+     "meaning": "small, tiny, trifling; micro-"
+    },
+    {
+     "char": "笑",
+     "pinyin": "xiào",
+     "meaning": "to smile, to laugh; to giggle; to snicker"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "她微笑着向我走来。",
+    "pinyin": "Tā wēixiào zhe xiàng wǒ zǒu lái.",
+    "pinyinParts": [
+     "Tā ",
+     "wēi",
+     "xiào ",
+     "zhe ",
+     "xiàng ",
+     "wǒ ",
+     "zǒu ",
+     "lái."
+    ],
+    "english": "She walked towards me with a smile.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "耐心_nai4_xin1",
+   "hskLevel": 5,
+   "hanzi": "耐心",
+   "pinyin": "nài xīn",
+   "pinyinPlain": "nai xin",
+   "tones": [
+    4,
+    1
+   ],
+   "partOfSpeech": [
+    "adjective",
+    "noun"
+   ],
+   "meanings": [
+    "patient; patience"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "耐",
+     "pinyin": "nài",
+     "meaning": "to resist, to bear; patient, enduring"
+    },
+    {
+     "char": "心",
+     "pinyin": "xīn",
+     "meaning": "heart; mind; soul"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "老师耐心地回答了问题。",
+    "pinyin": "Lǎoshī nàixīn de huídá le wèntí.",
+    "pinyinParts": [
+     "Lǎo",
+     "shī ",
+     "nài",
+     "xīn ",
+     "de ",
+     "huí",
+     "dá ",
+     "le ",
+     "wèn",
+     "tí."
+    ],
+    "english": "The teacher patiently answered the question.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "幽默_you1_mo4",
+   "hskLevel": 5,
+   "hanzi": "幽默",
+   "pinyin": "yōu mò",
+   "pinyinPlain": "you mo",
+   "tones": [
+    1,
+    4
+   ],
+   "partOfSpeech": [
+    "adjective"
+   ],
+   "meanings": [
+    "humorous"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "幽",
+     "pinyin": "yōu",
+     "meaning": "quiet, secluded, tranquil; dark"
+    },
+    {
+     "char": "默",
+     "pinyin": "mò",
+     "meaning": "silent; quiet, still; dark"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "他说话很幽默。",
+    "pinyin": "Tā shuōhuà hěn yōumò.",
+    "pinyinParts": [
+     "Tā ",
+     "shuō",
+     "huà ",
+     "hěn ",
+     "yōu",
+     "mò."
+    ],
+    "english": "He has a humorous way of talking.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "脾气_pi2_qi5",
+   "hskLevel": 5,
+   "hanzi": "脾气",
+   "pinyin": "pí qi",
+   "pinyinPlain": "pi qi",
+   "tones": [
+    2,
+    5
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "temper; temperament"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "脾",
+     "pinyin": "pí",
+     "meaning": "spleen, pancreas; temper, disposition"
+    },
+    {
+     "char": "气",
+     "pinyin": "qì",
+     "meaning": "air, gas; steam, vapor; anger"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "我爸爸的脾气很好。",
+    "pinyin": "Wǒ bàba de píqi hěn hǎo.",
+    "pinyinParts": [
+     "Wǒ ",
+     "bà",
+     "ba ",
+     "de ",
+     "pí",
+     "qi ",
+     "hěn ",
+     "hǎo."
+    ],
+    "english": "My dad has a very good temper.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "珍惜_zhen1_xi1",
+   "hskLevel": 5,
+   "hanzi": "珍惜",
+   "pinyin": "zhēn xī",
+   "pinyinPlain": "zhen xi",
+   "tones": [
+    1,
+    1
+   ],
+   "partOfSpeech": [
+    "verb"
+   ],
+   "meanings": [
+    "to treasure; to cherish"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "珍",
+     "pinyin": "zhēn",
+     "meaning": "a treasure, a precious thing; rare, valuable"
+    },
+    {
+     "char": "惜",
+     "pinyin": "xī",
+     "meaning": "pity, regret; to rue; to begrudge"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "我们应该珍惜时间。",
+    "pinyin": "Wǒmen yīnggāi zhēnxī shíjiān.",
+    "pinyinParts": [
+     "Wǒ",
+     "men ",
+     "yīng",
+     "gāi ",
+     "zhēn",
+     "xī ",
+     "shí",
+     "jiān."
+    ],
+    "english": "We should treasure our time.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "矛盾_mao2_dun4",
+   "hskLevel": 5,
+   "hanzi": "矛盾",
+   "pinyin": "máo dùn",
+   "pinyinPlain": "mao dun",
+   "tones": [
+    2,
+    4
+   ],
+   "partOfSpeech": [
+    "noun",
+    "adjective"
+   ],
+   "meanings": [
+    "contradiction",
+    "conflicting views",
+    "contradictory"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "矛",
+     "pinyin": "máo",
+     "meaning": "spear, lance"
+    },
+    {
+     "char": "盾",
+     "pinyin": "dùn",
+     "meaning": "shield; Dutch guilder"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "他的话前后矛盾。",
+    "pinyin": "Tā de huà qiánhòu máodùn.",
+    "pinyinParts": [
+     "Tā ",
+     "de ",
+     "huà ",
+     "qián",
+     "hòu ",
+     "máo",
+     "dùn."
+    ],
+    "english": "What he says is contradictory.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "辛苦_xin1_ku3",
+   "hskLevel": 5,
+   "hanzi": "辛苦",
+   "pinyin": "xīn kǔ",
+   "pinyinPlain": "xin ku",
+   "tones": [
+    1,
+    3
+   ],
+   "partOfSpeech": [
+    "adjective",
+    "verb"
+   ],
+   "meanings": [
+    "hard; exhausting",
+    "thank you for your hard work"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "辛",
+     "pinyin": "xīn",
+     "meaning": "bitter; toilsome, laborious; 8th heavenly stem"
+    },
+    {
+     "char": "苦",
+     "pinyin": "kǔ",
+     "meaning": "bitter; hardship, suffering"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "你工作辛苦了！",
+    "pinyin": "Nǐ gōngzuò xīnkǔ le!",
+    "pinyinParts": [
+     "Nǐ ",
+     "gōng",
+     "zuò ",
+     "xīn",
+     "kǔ ",
+     "le!"
+    ],
+    "english": "You have been working hard!",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "沙漠_sha1_mo4",
+   "hskLevel": 5,
+   "hanzi": "沙漠",
+   "pinyin": "shā mò",
+   "pinyinPlain": "sha mo",
+   "tones": [
+    1,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "desert"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "沙",
+     "pinyin": "shā",
+     "meaning": "sand, gravel, pebbles; granulated"
+    },
+    {
+     "char": "漠",
+     "pinyin": "mò",
+     "meaning": "desert; aloof, cool, indifferent"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "沙漠里很少下雨。",
+    "pinyin": "Shāmò lǐ hěn shǎo xiàyǔ.",
+    "pinyinParts": [
+     "Shā",
+     "mò ",
+     "lǐ ",
+     "hěn ",
+     "shǎo ",
+     "xià",
+     "yǔ."
+    ],
+    "english": "It seldom rains in the desert.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "尊敬_zun1_jing4",
+   "hskLevel": 5,
+   "hanzi": "尊敬",
+   "pinyin": "zūn jìng",
+   "pinyinPlain": "zun jing",
+   "tones": [
+    1,
+    4
+   ],
+   "partOfSpeech": [
+    "verb",
+    "adjective"
+   ],
+   "meanings": [
+    "to respect; to revere; to esteem",
+    "honorable"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "尊",
+     "pinyin": "zūn",
+     "meaning": "to honor, to respect, to venerate"
+    },
+    {
+     "char": "敬",
+     "pinyin": "jìng",
+     "meaning": "to respect, to honor; respectfully"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "学生们都很尊敬他。",
+    "pinyin": "Xuéshēng men dōu hěn zūnjìng tā.",
+    "pinyinParts": [
+     "Xué",
+     "shēng ",
+     "men ",
+     "dōu ",
+     "hěn ",
+     "zūn",
+     "jìng ",
+     "tā."
+    ],
+    "english": "The students all respect him very much.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "古老_gu3_lao3",
+   "hskLevel": 5,
+   "hanzi": "古老",
+   "pinyin": "gǔ lǎo",
+   "pinyinPlain": "gu lao",
+   "tones": [
+    3,
+    3
+   ],
+   "partOfSpeech": [
+    "adjective"
+   ],
+   "meanings": [
+    "ancient",
+    "old",
+    "age-old"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "古",
+     "pinyin": "gǔ",
+     "meaning": "old, classic, ancient"
+    },
+    {
+     "char": "老",
+     "pinyin": "lǎo",
+     "meaning": "old"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "这是一座古老的城市。",
+    "pinyin": "Zhè shì yī zuò gǔlǎo de chéngshì.",
+    "pinyinParts": [
+     "Zhè ",
+     "shì ",
+     "yī ",
+     "zuò ",
+     "gǔ",
+     "lǎo ",
+     "de ",
+     "chéng",
+     "shì."
+    ],
+    "english": "This is an ancient city.",
+    "source": "curated"
+   }
+  },
+  {
+   "id": "友谊_you3_yi4",
+   "hskLevel": 5,
+   "hanzi": "友谊",
+   "pinyin": "yǒu yì",
+   "pinyinPlain": "you yi",
+   "tones": [
+    3,
+    4
+   ],
+   "partOfSpeech": [
+    "noun"
+   ],
+   "meanings": [
+    "friendship"
+   ],
+   "characterBreakdown": [
+    {
+     "char": "友",
+     "pinyin": "yǒu",
+     "meaning": "friend"
+    },
+    {
+     "char": "谊",
+     "pinyin": "yì",
+     "meaning": "friendship; appropriate, suitable"
+    }
+   ],
+   "exampleSentence": {
+    "hanzi": "他们的友谊很深。",
+    "pinyin": "Tāmen de yǒuyì hěn shēn.",
+    "pinyinParts": [
+     "Tā",
+     "men ",
+     "de ",
+     "yǒu",
+     "yì ",
+     "hěn ",
+     "shēn."
+    ],
+    "english": "Their friendship runs deep.",
+    "source": "curated"
+   }
+  }
+ ]
+}

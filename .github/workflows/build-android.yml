@@ -1,0 +1,108 @@
+name: Build HSKeane APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: HSK 3.0 word list
+        type: choice
+        default: "2021"
+        options: ["2021", "2026"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-android
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      HSK_EDITION: ${{ inputs.edition || '2021' }}
+      HSKEANE_BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Unpack hskeane.zip when it was uploaded
+        run: |
+          archive="$(find . -maxdepth 1 -name 'hskeane*.zip' | head -n 1)"
+          if [ -n "$archive" ]; then
+            unzip -q -o "$archive" -x '.github/*'
+            git rm -q "$archive"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -q -m "Unpack HSKeane source"
+            git push || echo "::warning::The source was unpacked for this build but could not be committed."
+          elif [ ! -f package.json ]; then
+            echo "::error::Upload hskeane.zip to the top level of this repository, then run the workflow again."
+            exit 1
+          fi
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          package-manager-cache: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build the HSK 3.0 dataset
+        run: npm run build:hsk3
+
+      - name: Check the source
+        run: |
+          npm run audit:ui
+          npm test
+
+      - name: Build the web app
+        run: npm run build
+
+      - name: Prepare the Android project
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npm run android:configure
+          npx cap sync android
+
+      - name: Build the APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Rename the APK
+        id: apk
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk HSKeane.apk
+          ls -lh HSKeane.apk
+
+      - name: Upload the APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HSKeane
+          path: HSKeane.apk
+          if-no-files-found: error
+
+      - name: Add the APK to the Releases page
+        if: ${{ !cancelled() && steps.apk.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: build-${{ github.run_number }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "HSKeane build ${{ github.run_number }}" --notes "Tap HSKeane.apk below to download and install." --target "${{ github.sha }}"
+          gh release upload "$TAG" HSKeane.apk --clobber
+          echo "[Download HSKeane.apk](${{ github.server_url }}/${{ github.repository }}/releases/download/$TAG/HSKeane.apk)" >> "$GITHUB_STEP_SUMMARY"

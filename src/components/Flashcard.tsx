@@ -19,7 +19,7 @@ export function Flashcard({ word, onRate }: { word: Word; onRate: (rating: Ratin
   const [leaving, setLeaving] = useState<Rating | null>(null);
   const origin = useRef<{ x: number; y: number; dragging: boolean } | null>(null);
   const autoplay = useApp((state) => state.settings.autoplay);
-  const [intervals] = useState(() => previewIntervals(getState().records.get(word.id)));
+  const [intervals] = useState(() => previewIntervals(getState().records.get(word.id), Date.now()));
 
   const flip = (): void => {
     setFlipped((current) => {

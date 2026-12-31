@@ -65,16 +65,18 @@ export interface HistorySummary {
   passRate: number | null;
   accuracy: number;
   sections: { section: SectionId; average: number }[];
+  retakes: number;
 }
 
 export function summarise(sessions: readonly SessionRecord[]): HistorySummary {
   const quizzes = sessions.filter((session) => session.kind !== 'learn');
-  const mocks = quizzes.filter((session) => session.kind === 'mock');
+  const first = quizzes.filter((session) => !session.retake);
+  const mocks = first.filter((session) => session.kind === 'mock');
   const latest = [...quizzes].sort((a, b) => b.finishedAt - a.finishedAt)[0] ?? null;
-  const graded = quizzes.reduce((sum, session) => sum + session.graded, 0);
-  const correct = quizzes.reduce((sum, session) => sum + session.correct, 0);
+  const graded = first.reduce((sum, session) => sum + session.graded, 0);
+  const correct = first.reduce((sum, session) => sum + session.correct, 0);
   const sections = ORDER.flatMap((section) => {
-    const results = quizzes.flatMap((session) => session.sections.filter((item) => item.section === section));
+    const results = first.flatMap((session) => session.sections.filter((item) => item.section === section));
     if (results.length === 0) return [];
     return [{ section, average: percent(results.reduce((sum, item) => sum + item.correct, 0), results.reduce((sum, item) => sum + item.total, 0)) }];
   });
@@ -85,5 +87,6 @@ export function summarise(sessions: readonly SessionRecord[]): HistorySummary {
     passRate: mocks.length > 0 ? percent(mocks.filter((session) => session.passed).length, mocks.length) : null,
     accuracy: percent(correct, graded),
     sections,
+    retakes: quizzes.length - first.length,
   };
 }

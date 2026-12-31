@@ -40,7 +40,8 @@ export async function readSnapshot(id: string): Promise<SessionSnapshot | null> 
 export async function clearSessions(includeLearning: boolean): Promise<void> {
   recent.clear();
   const db = await openDatabase();
-  const stores = includeLearning ? (['sessions', 'snapshots', 'records', 'activity', 'bookmarks'] as const) : (['sessions', 'snapshots'] as const);
+  const stores = includeLearning ? (['sessions', 'snapshots', 'records', 'activity', 'bookmarks', 'lessons'] as const) : (['sessions', 'snapshots'] as const);
   const transaction = db.transaction(stores, 'readwrite');
   await Promise.all([...stores.map((name) => transaction.objectStore(name).clear()), transaction.done]);
+  if (includeLearning) await db.delete('meta', 'draft');
 }

@@ -7,14 +7,16 @@ import { AnswerNote } from '../components/ReviewCard';
 import { Hanzi } from '../components/Text';
 import { openExamLibrary } from '../data/examLibrary';
 import { readSnapshot } from '../data/history';
-import { buildDrill, buildMock, pagesOf, timeLimit, wordsInScope } from '../lib/exam/build';
+import { loadThemes } from '../data/packs';
+import { buildDrill, buildMock, buildTest, minutesFor, pagesOf, wordsInScope } from '../lib/exam/build';
 import { isAnswered, isCorrect, isDrawn, missedQuestions, NOT_WRITTEN, percent, scoreMock, sectionScores } from '../lib/exam/grade';
 import { formatClock, FOCUS_LABEL, scopeLabel } from '../lib/exam/labels';
-import { SECTION_LABEL, type MockConfig, type Question, type Response, type Responses, type RunConfig, type SessionRecord } from '../lib/exam/model';
+import { findPack } from '../lib/lessonPacks';
+import { SECTION_LABEL, type Question, type Response, type Responses, type RunConfig, type SessionRecord } from '../lib/exam/model';
 import { speech } from '../lib/speech';
 import { MINUTE } from '../lib/time';
 import { goBack, guardLeaving, releaseGuard, replaceOverlay } from '../state/navigation';
-import { finishSession, getState, recordAnswer, useApp } from '../state/store';
+import { finishPack, finishSession, getState, recordAnswer, useApp } from '../state/store';
 import { HSK_LEVELS, type HskLevel } from '../types';
 
 interface Paper {
@@ -22,23 +24,50 @@ interface Paper {
   pinyin: boolean;
   level: HskLevel | null;
   label: string;
+  timed: boolean;
+  sync: boolean;
+  retake?: boolean;
+  partial?: boolean;
+  packId?: string;
 }
+
+const MISSED_LABEL = 'Missed questions';
 
 async function preparePaper(config: RunConfig): Promise<Paper> {
   if (config.mode === 'retake') {
     const snapshot = await readSnapshot(config.sessionId);
     const source = getState().sessions.find((session) => session.id === config.sessionId);
+    const all = config.which === 'all';
+    const questions = snapshot?.questions ?? [];
     return {
-      questions: snapshot ? missedQuestions(snapshot.questions, snapshot.responses) : [],
+      questions: snapshot && !all ? missedQuestions(questions, snapshot.responses) : questions,
       pinyin: snapshot?.pinyin ?? true,
       level: source?.level ?? null,
-      label: 'Missed questions',
+      label: all ? (source?.label ?? 'Practice') : MISSED_LABEL,
+      timed: all && source?.kind === 'mock',
+      sync: false,
+      retake: true,
+      partial: !all || source?.label === MISSED_LABEL,
+      ...(source?.packId ? { packId: source.packId } : {}),
     };
   }
-  const { words, records, bookmarks } = getState();
+  const { words, records, bookmarks, settings } = getState();
+  if (config.mode === 'test') {
+    const pack = findPack(config.packId, words, (await loadThemes()) ?? []);
+    const library = await openExamLibrary(words, [], speech.available);
+    return {
+      questions: pack ? buildTest(pack.words, library) : [],
+      pinyin: false,
+      level: pack?.level ?? null,
+      label: `${pack?.title ?? 'Pack'} Test`,
+      timed: false,
+      sync: settings.quiz.syncReviews,
+      packId: config.packId,
+    };
+  }
   if (config.mode === 'mock') {
     const library = await openExamLibrary(words, [config.level], speech.available);
-    return { questions: buildMock(config, library), pinyin: config.pinyin, level: config.level, label: `HSK ${config.level}` };
+    return { questions: buildMock(config, library), pinyin: config.pinyin, level: config.level, label: `HSK ${config.level}`, timed: true, sync: false };
   }
   const library = await openExamLibrary(words, typeof config.scope === 'number' ? [config.scope] : HSK_LEVELS, speech.available);
   const pool = wordsInScope(config.scope, { words, records, bookmarks, now: Date.now() });
@@ -47,6 +76,8 @@ async function preparePaper(config: RunConfig): Promise<Paper> {
     pinyin: config.pinyin,
     level: typeof config.scope === 'number' ? config.scope : null,
     label: `${scopeLabel(config.scope)} / ${FOCUS_LABEL[config.focus]}`,
+    timed: false,
+    sync: config.syncReviews,
   };
 }
 
@@ -64,7 +95,7 @@ export function ExamRun({ config }: { config: RunConfig }) {
     };
   }, [config]);
 
-  if (paper && paper.questions.length > 0) return config.mode === 'mock' ? <MockRun paper={paper} config={config} /> : <DrillRun paper={paper} sync={config.mode === 'practice' ? config.syncReviews : false} />;
+  if (paper && paper.questions.length > 0) return paper.timed ? <MockRun paper={paper} level={paper.level ?? 1} /> : <DrillRun paper={paper} />;
   return (
     <div className="page">
       <PageBar icon="close" onClose={goBack} />
@@ -78,7 +109,8 @@ export function ExamRun({ config }: { config: RunConfig }) {
 function saveRun(record: Omit<SessionRecord, 'id' | 'finishedAt'>, paper: Paper, responses: Responses, startedAt: number): void {
   const finishedAt = Date.now();
   const id = `${record.kind}-${startedAt}`;
-  finishSession({ ...record, id, finishedAt }, { id, finishedAt, questions: paper.questions, responses: { ...responses }, pinyin: paper.pinyin });
+  const extra = { ...(paper.retake ? { retake: true } : {}), ...(paper.packId ? { packId: paper.packId } : {}) };
+  finishSession({ ...record, ...extra, id, finishedAt }, { id, finishedAt, questions: paper.questions, responses: { ...responses }, pinyin: paper.pinyin });
   replaceOverlay({ type: 'report', id });
 }
 
@@ -98,7 +130,7 @@ function useSeconds(): number {
 
 type Asking = 'leave' | 'submit' | null;
 
-function MockRun({ paper, config }: { paper: Paper; config: MockConfig }) {
+function MockRun({ paper, level }: { paper: Paper; level: HskLevel }) {
   const { questions } = paper;
   const pages = useMemo(() => pagesOf(questions), [questions]);
   const [startedAt] = useState(() => Date.now());
@@ -111,7 +143,7 @@ function MockRun({ paper, config }: { paper: Paper; config: MockConfig }) {
   const submitted = useRef(false);
   const now = useSeconds();
   const body = useRef<HTMLDivElement>(null);
-  const deadline = startedAt + timeLimit(config) * MINUTE;
+  const deadline = startedAt + minutesFor(level, questions.length) * MINUTE;
   const left = Math.max(0, deadline - now);
 
   const page = pages[position] ?? [];
@@ -126,20 +158,20 @@ function MockRun({ paper, config }: { paper: Paper; config: MockConfig }) {
     if (submitted.current) return;
     submitted.current = true;
     speech.stop();
-    const score = scoreMock(config.level, questions, responses);
+    const score = scoreMock(level, questions, responses);
     questions.forEach((question) => {
       if (question.target && isAnswered(question, responses[question.id])) recordAnswer(question.target, true, false);
     });
     saveRun(
       {
-        kind: 'mock', duration: Math.min(Date.now(), deadline) - startedAt, level: config.level, label: paper.label, items: questions.length, graded: questions.length,
+        kind: 'mock', duration: Math.min(Date.now(), deadline) - startedAt, level, label: paper.label, items: questions.length, graded: questions.length,
         correct: score.correct, sections: score.sections, total: score.total, maximum: score.maximum, passed: score.passed,
       },
       paper,
       responses,
       startedAt,
     );
-  }, [config.level, deadline, paper, questions, responses, startedAt]);
+  }, [level, deadline, paper, questions, responses, startedAt]);
 
   useEffect(() => guardLeaving(() => setAsking('leave')), []);
   useEffect(() => {
@@ -284,8 +316,8 @@ function AnswerSheet({
   );
 }
 
-function DrillRun({ paper, sync }: { paper: Paper; sync: boolean }) {
-  const { questions } = paper;
+function DrillRun({ paper }: { paper: Paper }) {
+  const { questions, sync, packId } = paper;
   const pages = useMemo(() => pagesOf(questions), [questions]);
   const [startedAt] = useState(() => Date.now());
   const [position, setPosition] = useState(0);
@@ -334,6 +366,11 @@ function DrillRun({ paper, sync }: { paper: Paper; sync: boolean }) {
       return;
     }
     const sections = sectionScores(questions, responses);
+    if (packId) {
+      const targets = questions.flatMap((question) => question.target ?? []);
+      const missed = missedQuestions(questions, responses).flatMap((question) => question.target ?? []);
+      finishPack({ packId, studied: targets, missed, ...(!paper.partial ? { score: percent(targets.length - missed.length, targets.length) } : {}) });
+    }
     saveRun(
       { kind: 'practice', duration: Date.now() - startedAt, level: paper.level, label: paper.label, items: questions.length, graded: questions.length, correct: sections.reduce((sum, item) => sum + item.correct, 0), sections },
       paper,

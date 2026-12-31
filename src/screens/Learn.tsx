@@ -3,13 +3,15 @@ import { VoiceNotice } from '../components/Audio';
 import { LevelPicker, Meter } from '../components/Controls';
 import { Icon } from '../components/Icon';
 import { Hanzi } from '../components/Text';
+import { learnedIn, levelPacks, nextPack } from '../lib/lessonPacks';
 import { planLesson, type SessionMode } from '../lib/session';
 import { statusOf } from '../lib/srs';
 import { dayKey } from '../lib/time';
 import { useNow } from '../lib/useNow';
 import { passMark, maximumScore } from '../lib/exam/build';
+import { resumeSession } from '../state/lessons';
 import { openOverlay } from '../state/navigation';
-import { changeSettings, useApp } from '../state/store';
+import { changeSettings, saveDraft, useApp } from '../state/store';
 
 const start = (mode: SessionMode): void => openOverlay({ type: 'session', mode, seed: Date.now() });
 
@@ -28,6 +30,9 @@ export function Learn() {
   const dueCount = useMemo(() => [...records.values()].filter((record) => statusOf(record, now) === 'due').length, [records, now]);
   const studied = activity.get(dayKey(now))?.wordIds.length ?? 0;
   const lesson = [...plan.review, ...plan.fresh];
+  const draft = useApp((state) => state.draft);
+  const packs = useMemo(() => levelPacks(words, settings.level), [words, settings.level]);
+  const upcoming = nextPack(packs, records);
 
   return (
     <div className="screen learn">
@@ -40,6 +45,23 @@ export function Learn() {
       <Meter value={studied} total={settings.dailyGoal} label="Daily word goal" />
 
       <LevelPicker value={settings.level} onChange={(level) => changeSettings({ level })} />
+
+      {draft ? (
+        <section className="resume" aria-labelledby="resume-title">
+          <div className="resume-text">
+            <h2 id="resume-title">{draft.label}</h2>
+            <p>
+              Stopped at card {draft.position + 1} of {draft.steps.length}
+            </p>
+          </div>
+          <button type="button" className="button button-primary" onClick={() => openOverlay(resumeSession())}>
+            Continue
+          </button>
+          <button type="button" className="icon-button" aria-label="Discard the unfinished session" onClick={() => saveDraft(null)}>
+            <Icon name="close" size={20} />
+          </button>
+        </section>
+      ) : null}
 
       <section className="lesson" aria-labelledby="lesson-title">
         <div className="lesson-head">
@@ -58,6 +80,33 @@ export function Learn() {
         </ul>
         <button type="button" className="button button-primary" onClick={() => start('lesson')} disabled={lesson.length === 0}>
           Start session
+        </button>
+      </section>
+
+      <section className="skills" aria-labelledby="packs-title">
+        <h2 id="packs-title" className="section-label">
+          Learn packs
+        </h2>
+        {upcoming ? (
+          <button type="button" className="row" onClick={() => openOverlay({ type: 'pack', id: upcoming.id })}>
+            <span className="row-title">Next: Pack {upcoming.number}</span>
+            <span className="row-detail">
+              {learnedIn(upcoming, records)} of {upcoming.words.length} learned
+            </span>
+            <Icon name="forward" size={18} />
+          </button>
+        ) : null}
+        <button type="button" className="row" onClick={() => openOverlay({ type: 'packs', view: 'level' })}>
+          <span className="row-title">All HSK {settings.level} packs</span>
+          <span className="row-detail">
+            {packs.length} {packs.length === 1 ? 'pack' : 'packs'}
+          </span>
+          <Icon name="forward" size={18} />
+        </button>
+        <button type="button" className="row" onClick={() => openOverlay({ type: 'packs', view: 'theme' })}>
+          <span className="row-title">Packs by theme</span>
+          <span className="row-detail">Food, travel, work</span>
+          <Icon name="forward" size={18} />
         </button>
       </section>
 

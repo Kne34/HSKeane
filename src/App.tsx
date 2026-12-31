@@ -5,8 +5,10 @@ import { speech } from './lib/speech';
 import { applyTheme, handleBackButton, requestDurableStorage } from './native/shell';
 import { ExamRun } from './screens/ExamRun';
 import { ExamSetup } from './screens/ExamSetup';
+import { LessonReport } from './screens/LessonReport';
 import { Learn } from './screens/Learn';
 import { Library } from './screens/Library';
+import { PackPage, Packs, ThemePage } from './screens/Packs';
 import { Progress } from './screens/Progress';
 import { Report, Review } from './screens/Report';
 import { Session } from './screens/Session';
@@ -72,7 +74,11 @@ export function App() {
 
 function OverlayView({ overlay }: { overlay: Overlay }) {
   const byId = useApp((state) => state.byId);
-  if (overlay.type === 'session') return <Session key={overlay.seed} mode={overlay.mode} />;
+  if (overlay.type === 'session') return <Session key={overlay.seed} mode={overlay.mode} source={overlay.source ?? null} resume={overlay.resume === true} />;
+  if (overlay.type === 'packs') return <Packs initialView={overlay.view} />;
+  if (overlay.type === 'theme') return <ThemePage id={overlay.id} />;
+  if (overlay.type === 'pack') return <PackPage id={overlay.id} />;
+  if (overlay.type === 'lesson') return <LessonReport id={overlay.id} />;
   if (overlay.type === 'exam') return <ExamSetup initialMode={overlay.mode} {...(overlay.scope ? { initialScope: overlay.scope } : {})} />;
   if (overlay.type === 'run') return <ExamRun key={overlay.seed} config={overlay.config} />;
   if (overlay.type === 'report') return <Report key={overlay.id} id={overlay.id} />;

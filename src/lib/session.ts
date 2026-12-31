@@ -1,4 +1,5 @@
 import type { HskLevel, ReviewRecord, Word } from '../types';
+import { pickDistractors } from './exam/distractors';
 import { shuffle, type Random } from './random';
 
 export type SessionMode = 'lesson' | 'flashcards' | 'listening' | 'writing';
@@ -66,25 +67,12 @@ export function planPractice({ words, records, level, size, now }: PlanInput, mo
 }
 
 export function pickOptions(target: Word, words: readonly Word[], random: Random = Math.random): Word[] {
-  const meaning = target.meanings[0];
-  const candidates = words.filter(
-    (word) =>
-      word.id !== target.id &&
-      word.hanzi !== target.hanzi &&
-      word.pinyinPlain !== target.pinyinPlain &&
-      word.meanings[0] !== meaning &&
-      !word.meanings.some((item) => target.meanings.includes(item)),
-  );
-  const length = [...target.hanzi].length;
-  const near = candidates.filter((word) => word.hskLevel === target.hskLevel && [...word.hanzi].length === length);
-  const pool = near.length >= 3 ? near : candidates;
-  const chosen: Word[] = [];
-  for (const word of shuffle(pool, random)) {
-    if (chosen.some((item) => item.hanzi === word.hanzi || item.meanings[0] === word.meanings[0])) continue;
-    chosen.push(word);
-    if (chosen.length === 3) break;
+  const options = [target, ...pickDistractors(target, words, 3, random)];
+  for (const word of options.length < 4 ? shuffle(words, random) : []) {
+    if (options.length === 4) break;
+    if (!options.some((item) => item.hanzi === word.hanzi || item.pinyinPlain === word.pinyinPlain || item.meanings[0] === word.meanings[0])) options.push(word);
   }
-  return shuffle([target, ...chosen], random);
+  return shuffle(options, random);
 }
 
 export interface StepContext {
@@ -135,6 +123,23 @@ export function buildPractice(words: readonly Word[], mode: SessionMode, context
     return words.filter(context.canWrite).map((word): SessionStep => ({ kind: 'write', key: `write-${word.id}`, word }));
   }
   return words.map(recallStep);
+}
+
+const REPLAY_WRITING = 2;
+
+export function buildReplay(words: readonly Word[], context: StepContext): SessionStep[] {
+  const random = context.random ?? Math.random;
+  const quizzes = shuffle(words, random).map((word, index) => quizStep(word, index, context));
+  const writing = shuffle(words.filter(context.canWrite), random)
+    .slice(0, words.length > GROUP_SIZE ? REPLAY_WRITING : 0)
+    .map((word): SessionStep => ({ kind: 'write', key: `write-${word.id}`, word }));
+  return [...quizzes, ...writing, ...shuffle(words, random).map(recallStep)];
+}
+
+export function buildFromWords(words: readonly Word[], records: ReadonlyMap<string, ReviewRecord>, context: StepContext): SessionStep[] {
+  const fresh = words.filter((word) => !records.has(word.id));
+  if (fresh.length === 0) return buildReplay(words, context);
+  return buildLesson({ fresh, review: words.filter((word) => records.has(word.id)) }, context);
 }
 
 const REPEAT_GAP = 3;

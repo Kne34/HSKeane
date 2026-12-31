@@ -25,6 +25,8 @@ function useSnapshot(id: string): SessionSnapshot | null | undefined {
   return snapshot;
 }
 
+const retake = (sessionId: string, which: 'missed' | 'all'): void => replaceOverlay({ type: 'run', config: { mode: 'retake', sessionId, which }, seed: Date.now() });
+
 export function Report({ id }: { id: string }) {
   const record = useApp((state) => state.sessions.find((session) => session.id === id));
   const snapshot = useSnapshot(id);
@@ -38,10 +40,11 @@ export function Report({ id }: { id: string }) {
       <div className="page-scroll report">
         <header className="report-head">
           <h2>
-            {mock ? `HSK ${record.level ?? ''} Mock Exam` : 'Practice Drill'}
+            {mock ? `HSK ${record.level ?? ''} Mock Exam` : record.packId ? record.label : 'Practice Drill'}
           </h2>
           <p>
-            {mock ? null : <span>{record.label}</span>}
+            {mock || record.packId ? null : <span>{record.label}</span>}
+            {record.retake ? <span>Retake</span> : null}
             <span>{formatDate(record.finishedAt)}</span>
             <span>{formatTime(record.finishedAt)}</span>
             <span>{formatDuration(record.duration)}</span>
@@ -73,16 +76,25 @@ export function Report({ id }: { id: string }) {
             <button type="button" className="button button-outline" onClick={() => openOverlay({ type: 'review', id, only: 'all' })}>
               Review All
             </button>
+            <button type="button" className="button button-outline" disabled={missed === 0} onClick={() => retake(id, 'missed')}>
+              Retake Missed
+            </button>
+            <button type="button" className="button button-outline" onClick={() => retake(id, 'all')}>
+              Retake All
+            </button>
           </div>
         ) : null}
       </div>
-      <footer className="step-actions step-actions-pair">
-        <button type="button" className="button button-outline" disabled={missed === 0} onClick={() => replaceOverlay({ type: 'run', config: { mode: 'retake', sessionId: id }, seed: Date.now() })}>
-          Retake Missed
-        </button>
-        <button type="button" className="button button-primary" onClick={() => replaceOverlay({ type: 'exam', mode: mock ? 'mock' : 'practice' })}>
-          New Quiz
-        </button>
+      <footer className="step-actions">
+        {record.packId ? (
+          <button type="button" className="button button-primary" onClick={goBack}>
+            Done
+          </button>
+        ) : (
+          <button type="button" className="button button-primary" onClick={() => replaceOverlay({ type: 'exam', mode: mock ? 'mock' : 'practice' })}>
+            New Quiz
+          </button>
+        )}
       </footer>
     </div>
   );

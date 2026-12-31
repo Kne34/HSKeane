@@ -1,6 +1,6 @@
 # HSKeane
 
-An offline HSK 3.0 vocabulary trainer for levels 1 to 5, with mock exams, practice drills, session history and word origins. Built with React, TypeScript, Vite and Capacitor. One codebase gives an Android APK and an installable web app. No account, no server, no tracking.
+An offline HSK 3.0 vocabulary trainer for levels 1 to 5, with learn packs, mock exams, practice drills, session history and word origins. Built with React, TypeScript, Vite and Capacitor. One codebase gives an Android APK and an installable web app. No account, no server, no tracking.
 
 ## Get the APK from a phone
 
@@ -69,6 +69,14 @@ A mock exam has Listening and Reading at levels 1 and 2 (out of 200, pass with 1
 - `src/data/hskExamSeed.json` is the written question bank: dialogues, replies, judgments, word banks, sentence orders and passages for each level. Words are stored as `hanzi|pinyin`. The first option of a dialogue or passage is the right one, and the app shuffles them.
 - `scripts/build-hsk-exam-data.mjs` adds Tatoeba sentences whose every word is in the level or below. Only sentences with one natural order become reordering tiles.
 - Sessions are stored in IndexedDB. Every result is kept, and the full questions and answers are kept for the latest 50 exams and drills.
+
+## Learn packs
+
+- Every level is split into packs of 10 words, most useful words first. All packs are open, and the app marks the next one.
+- `src/data/themeSeed.json` groups about 1,300 words into 20 themes. Write a word as `hanzi|pinyin` to choose between two readings. Words outside the current word list are skipped.
+- A session is saved after every card, so it can be continued after the app closes. Finished sessions can be repeated from the pack or from Session History.
+- Repeating a word before it is due does not push its next review further away. Forgetting it still brings it back.
+- Repeated exams are marked as retakes and do not change the averages.
 
 ## Word origins
 

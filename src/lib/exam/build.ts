@@ -20,9 +20,10 @@ export function mockItems({ level, length, extraWriting }: Pick<MockConfig, 'lev
   return { listening: length / 3, reading: length / 3, writing: length / 3 };
 }
 
+export const minutesFor = (level: HskLevel, items: number): number => Math.ceil((items * SECONDS_PER_ITEM[level]) / 60);
+
 export function timeLimit(config: Pick<MockConfig, 'level' | 'length' | 'extraWriting'>): number {
-  const items = Object.values(mockItems(config)).reduce((sum, count) => sum + count, 0);
-  return Math.ceil((items * SECONDS_PER_ITEM[config.level]) / 60);
+  return minutesFor(config.level, Object.values(mockItems(config)).reduce((sum, count) => sum + count, 0));
 }
 
 export const isWeak = (record: ReviewRecord | undefined, now: number): boolean =>
@@ -232,4 +233,23 @@ export function buildDrill(config: Pick<DrillConfig, 'scope' | 'focus' | 'length
     result.push(made);
   }
   return result;
+}
+
+export function buildTest(words: readonly Word[], library: ExamLibrary, random: Random = Math.random): Question[] {
+  const maker = new QuestionMaker(library, random);
+  const listening = library.canListen;
+  const recipes: ((word: Word) => Question | null)[] = [
+    (word) => (listening ? maker.matchWord(word, 'hanzi') : null),
+    (word) => maker.cloze(word),
+    (word) => (listening ? maker.matchWord(word, 'gloss') : null),
+    (word) => maker.tone(word, false),
+    (word) => maker.meaning(word),
+  ];
+  return shuffle(words, random).flatMap((word, index) => {
+    for (let step = 0; step < recipes.length; step += 1) {
+      const question = recipes[(index + step) % recipes.length]?.(word);
+      if (question) return [question];
+    }
+    return [];
+  });
 }

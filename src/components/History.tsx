@@ -49,6 +49,7 @@ export function QuizSummary() {
               </li>
             ))}
           </ul>
+          {summary.retakes > 0 ? <p className="history-empty">Averages use first attempts only. Retakes are listed below.</p> : null}
         </>
       )}
     </section>
@@ -73,6 +74,7 @@ function HistoryRow({ session }: { session: SessionRecord }) {
         </span>
         <span className="history-meta">
           {session.kind !== 'mock' ? <span>{KIND[session.kind]}</span> : null}
+          {session.retake ? <span>Retake</span> : null}
           <span>{formatDate(session.finishedAt)}</span>
           <span>{formatDuration(session.duration)}</span>
         </span>
@@ -82,9 +84,9 @@ function HistoryRow({ session }: { session: SessionRecord }) {
       </span>
     </>
   );
-  if (session.kind === 'learn') return <div className="history-row">{content}</div>;
+  if (session.kind === 'learn' && !session.wordIds) return <div className="history-row">{content}</div>;
   return (
-    <button type="button" className="history-row" onClick={() => openOverlay({ type: 'report', id: session.id })}>
+    <button type="button" className="history-row" onClick={() => openOverlay({ type: session.kind === 'learn' ? 'lesson' : 'report', id: session.id })}>
       {content}
       <Icon name="forward" size={18} />
     </button>
@@ -159,7 +161,7 @@ export function SessionHistory() {
           }}
         >
           <p>This removes every exam, drill and session from the list. It cannot be undone.</p>
-          <Toggle label="Also reset word mastery and bookmarks" detail={includeLearning ? 'Your review schedule, streak and saved words will be lost' : 'Your words and streak are kept'} checked={includeLearning} onChange={setIncludeLearning} />
+          <Toggle label="Also reset word mastery and bookmarks" detail={includeLearning ? 'Your review schedule, streak, saved words and pack results will be lost' : 'Your words, packs and streak are kept'} checked={includeLearning} onChange={setIncludeLearning} />
         </Confirm>
       ) : null}
     </section>

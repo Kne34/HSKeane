@@ -48,7 +48,13 @@ export function schedule(id: string, record: ReviewRecord | undefined, rating: R
   };
 }
 
-export function previewIntervals(record: ReviewRecord | undefined): Record<Rating, number> {
+export const isEarly = (record: ReviewRecord | undefined, now: number): boolean => record !== undefined && record.repetitions > 0 && record.due > now;
+
+export function previewIntervals(record: ReviewRecord | undefined, now?: number): Record<Rating, number> {
+  if (record && now !== undefined && isEarly(record, now)) {
+    const kept = Math.max(1, Math.ceil((record.due - now) / DAY));
+    return { again: AGAIN_DELAY, hard: kept, good: kept, easy: kept };
+  }
   return {
     again: nextInterval(record, 'again'),
     hard: nextInterval(record, 'hard'),

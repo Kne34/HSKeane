@@ -94,6 +94,22 @@ export interface WordOriginEntry {
   originTag: OriginTag;
 }
 
+export interface WordTheme {
+  id: string;
+  title: string;
+  hanzi: string;
+  words: string[];
+}
+
+export interface PackProgress {
+  id: string;
+  sessions: number;
+  tests: number;
+  best: number | null;
+  missed: string[];
+  studiedAt: number;
+}
+
 export type ThemeChoice = 'light' | 'dark' | 'system';
 
 export type ExamLength = 15 | 30 | 45;

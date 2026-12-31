@@ -1,7 +1,8 @@
 import examSeedUrl from './hskExamSeed.json?url';
+import themesUrl from './themeSeed.json?url';
 import wordOriginsUrl from './wordOriginsSeed.json?url';
 import type { ExamSeed } from '../lib/exam/sources';
-import type { WordOriginEntry } from '../types';
+import type { WordOriginEntry, WordTheme } from '../types';
 import { openDatabase } from './db';
 
 async function fetchPack<T>(url: string): Promise<T | null> {
@@ -41,3 +42,4 @@ export const loadWordOrigins = remember(async () => {
   const entries = await loadPack<WordOriginEntry[]>('origins', wordOriginsUrl);
   return entries ? new Map(entries.map((entry) => [entry.hanzi, entry])) : null;
 });
+export const loadThemes = remember(() => loadPack<WordTheme[]>('themes', themesUrl));

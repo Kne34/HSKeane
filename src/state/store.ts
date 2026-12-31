@@ -3,11 +3,13 @@ import { Capacitor } from '@capacitor/core';
 import { keepDatasetOffline, loadDataset, type Dataset, type ImportProgress } from '../data/dataset';
 import { openDatabase } from '../data/db';
 import { clearSessions, readSessions, saveSession } from '../data/history';
+import { restoreSteps, type SessionDraft } from '../lib/draft';
 import type { SessionRecord, SessionSnapshot } from '../lib/exam/model';
+import { updateProgress, type PackResult } from '../lib/lessonPacks';
 import { WordIndex } from '../lib/search';
-import { schedule } from '../lib/srs';
+import { isEarly, schedule } from '../lib/srs';
 import { dayKey } from '../lib/time';
-import { DEFAULT_SETTINGS, type DayActivity, type Rating, type ReviewRecord, type Settings, type Word } from '../types';
+import { DEFAULT_SETTINGS, type DayActivity, type PackProgress, type Rating, type ReviewRecord, type Settings, type Word } from '../types';
 
 export interface AppState {
   phase: 'loading' | 'ready' | 'failed';
@@ -22,6 +24,8 @@ export interface AppState {
   bookmarks: ReadonlySet<string>;
   settings: Settings;
   sessions: readonly SessionRecord[];
+  lessons: ReadonlyMap<string, PackProgress>;
+  draft: SessionDraft | null;
 }
 
 let state: AppState = {
@@ -37,6 +41,8 @@ let state: AppState = {
   bookmarks: new Set(),
   settings: DEFAULT_SETTINGS,
   sessions: [],
+  lessons: new Map(),
+  draft: null,
 };
 
 const listeners = new Set<() => void>();
@@ -61,12 +67,14 @@ export async function startApp(): Promise<void> {
   update({ phase: 'loading', progress: null });
   try {
     const db = await openDatabase();
-    const [records, activity, bookmarks, stored, sessions] = await Promise.all([
+    const [records, activity, bookmarks, stored, sessions, lessons, draft] = await Promise.all([
       db.getAll('records'),
       db.getAll('activity'),
       db.getAll('bookmarks'),
       db.get('meta', 'settings'),
       readSessions(),
+      db.getAll('lessons'),
+      db.get('meta', 'draft'),
     ]);
     const settings = stored as Partial<Settings> | undefined;
     update({
@@ -75,14 +83,18 @@ export async function startApp(): Promise<void> {
       bookmarks: new Set(bookmarks.map((item) => item.id)),
       settings: { ...DEFAULT_SETTINGS, ...settings, quiz: { ...DEFAULT_SETTINGS.quiz, ...settings?.quiz } },
       sessions,
+      lessons: new Map(lessons.map((progress) => [progress.id, progress])),
     });
     const dataset = await loadDataset((progress) => update({ progress }));
+    const byId = new Map(dataset.words.map((word) => [word.id, word]));
+    const unfinished = draft as SessionDraft | undefined;
     update({
       phase: 'ready',
+      draft: unfinished && restoreSteps(unfinished.steps, byId) ? unfinished : null,
       source: dataset.source,
       edition: dataset.edition,
       words: dataset.words,
-      byId: new Map(dataset.words.map((word) => [word.id, word])),
+      byId,
       index: new WordIndex(dataset.words),
     });
     if (dataset.manifest && import.meta.env.PROD && !Capacitor.isNativePlatform()) {
@@ -127,6 +139,26 @@ export function rateWord(id: string, rating: Rating, now: number = Date.now()): 
   return record;
 }
 
+export function reviewWord(id: string, rating: Rating, now: number = Date.now()): void {
+  if (rating !== 'again' && isEarly(state.records.get(id), now)) recordStudy(id, now);
+  else rateWord(id, rating, now);
+}
+
+export function saveDraft(draft: SessionDraft | null): void {
+  if (!draft && !state.draft) return;
+  update({ draft });
+  void openDatabase().then(async (db) => {
+    if (draft) await db.put('meta', draft, 'draft');
+    else await db.delete('meta', 'draft');
+  });
+}
+
+export function finishPack(result: PackResult, now: number = Date.now()): void {
+  const progress = updateProgress(state.lessons.get(result.packId), result, now);
+  update({ lessons: new Map(state.lessons).set(progress.id, progress) });
+  void openDatabase().then((db) => db.put('lessons', progress));
+}
+
 export function recordAnswer(id: string, correct: boolean, syncReviews: boolean, now: number = Date.now()): void {
   const record = state.records.get(id);
   if (syncReviews && !correct) rateWord(id, 'again', now);
@@ -140,6 +172,6 @@ export function finishSession(record: SessionRecord, snapshot: SessionSnapshot |
 }
 
 export function clearHistory(includeLearning: boolean): void {
-  update(includeLearning ? { sessions: [], records: new Map(), activity: new Map(), bookmarks: new Set() } : { sessions: [] });
+  update(includeLearning ? { sessions: [], records: new Map(), activity: new Map(), bookmarks: new Set(), lessons: new Map(), draft: null } : { sessions: [] });
   void clearSessions(includeLearning);
 }

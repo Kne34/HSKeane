@@ -1,12 +1,17 @@
 import { useSyncExternalStore } from 'react';
 import type { RunConfig } from '../lib/exam/model';
+import type { SessionSource } from '../lib/draft';
 import type { SessionMode } from '../lib/session';
 import type { DrillScope } from '../types';
 
 export type Tab = 'learn' | 'library' | 'progress';
 
 export type Overlay =
-  | { type: 'session'; mode: SessionMode; seed: number }
+  | { type: 'session'; mode: SessionMode; seed: number; source?: SessionSource; resume?: boolean }
+  | { type: 'packs'; view: 'level' | 'theme' }
+  | { type: 'theme'; id: string }
+  | { type: 'pack'; id: string }
+  | { type: 'lesson'; id: string }
   | { type: 'word'; id: string }
   | { type: 'write'; id: string; position?: number }
   | { type: 'exam'; mode: 'mock' | 'practice'; scope?: DrillScope }

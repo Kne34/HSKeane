@@ -54,13 +54,14 @@ describe('session history', () => {
     await db.put('records', makeRecord('word'));
     await db.put('bookmarks', { id: 'word', savedAt: 1 });
     await db.put('activity', { day: '2026-01-01', wordIds: ['word'] });
+    await db.put('lessons', { id: 'level-1-01', sessions: 1, tests: 1, best: 90, missed: [], studiedAt: 1 });
     await saveSession(...session(1));
     await clearSessions(false);
-    const count = async (): Promise<number[]> => Promise.all((['sessions', 'snapshots', 'records', 'bookmarks', 'activity'] as const).map((name) => db.count(name)));
-    expect(await count()).toEqual([0, 0, 1, 1, 1]);
+    const count = async (): Promise<number[]> => Promise.all((['sessions', 'snapshots', 'records', 'bookmarks', 'activity', 'lessons'] as const).map((name) => db.count(name)));
+    expect(await count()).toEqual([0, 0, 1, 1, 1, 1]);
     await saveSession(...session(2));
     await clearSessions(true);
-    expect(await count()).toEqual([0, 0, 0, 0, 0]);
+    expect(await count()).toEqual([0, 0, 0, 0, 0, 0]);
   });
 });
 
@@ -84,11 +85,11 @@ describe('updating from version 1.1', () => {
 
     const { openDatabase } = await import('../src/data/db');
     const db = await openDatabase();
-    expect(db.version).toBe(2);
+    expect(db.version).toBe(3);
     expect((await db.get('records', 'word'))?.interval).toBe(30);
     expect(await db.count('bookmarks')).toBe(1);
     expect(await db.count('activity')).toBe(1);
     expect(await db.get('meta', 'settings')).toMatchObject({ level: 4, theme: 'dark' });
-    expect([...db.objectStoreNames]).toEqual(expect.arrayContaining(['origins', 'sentences', 'packs', 'sessions', 'snapshots']));
+    expect([...db.objectStoreNames]).toEqual(expect.arrayContaining(['origins', 'sentences', 'packs', 'sessions', 'snapshots', 'lessons']));
   });
 });

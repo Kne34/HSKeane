@@ -81,9 +81,15 @@ export interface DrillConfig {
 export interface RetakeConfig {
   mode: 'retake';
   sessionId: string;
+  which: 'missed' | 'all';
 }
 
-export type RunConfig = MockConfig | DrillConfig | RetakeConfig;
+export interface TestConfig {
+  mode: 'test';
+  packId: string;
+}
+
+export type RunConfig = MockConfig | DrillConfig | RetakeConfig | TestConfig;
 
 export interface SectionScore {
   section: SectionId;
@@ -109,6 +115,10 @@ export interface SessionRecord {
   total?: number;
   maximum?: number;
   passed?: boolean;
+  retake?: boolean;
+  packId?: string;
+  wordIds?: string[];
+  missed?: string[];
 }
 
 export interface SessionSnapshot {

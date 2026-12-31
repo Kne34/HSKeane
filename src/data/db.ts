@@ -1,7 +1,8 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { SessionRecord, SessionSnapshot } from '../lib/exam/model';
 import type { ExamSentence } from '../lib/exam/sources';
-import type { CharacterOrigin, DayActivity, HskLevel, ReviewRecord, Settings, StrokeData, Word } from '../types';
+import type { SessionDraft } from '../lib/draft';
+import type { CharacterOrigin, DayActivity, HskLevel, PackProgress, ReviewRecord, Settings, StrokeData, Word } from '../types';
 
 export interface StoredWord extends Word {
   order: number;
@@ -23,12 +24,13 @@ interface HskeaneSchema extends DBSchema {
   bookmarks: { key: string; value: { id: string; savedAt: number } };
   sessions: { key: string; value: SessionRecord; indexes: { finishedAt: number } };
   snapshots: { key: string; value: SessionSnapshot; indexes: { finishedAt: number } };
-  meta: { key: string; value: DatasetMark | Settings };
+  lessons: { key: string; value: PackProgress };
+  meta: { key: string; value: DatasetMark | Settings | SessionDraft };
 }
 
 export type Database = IDBPDatabase<HskeaneSchema>;
 
-const VERSION = 2;
+const VERSION = 3;
 
 let connection: Promise<Database> | null = null;
 
@@ -51,6 +53,7 @@ export function openDatabase(): Promise<Database> {
         db.createObjectStore('sessions', { keyPath: 'id' }).createIndex('finishedAt', 'finishedAt');
         db.createObjectStore('snapshots', { keyPath: 'id' }).createIndex('finishedAt', 'finishedAt');
       }
+      if (oldVersion < 3) db.createObjectStore('lessons', { keyPath: 'id' });
     },
     blocking() {
       void closeDatabase();

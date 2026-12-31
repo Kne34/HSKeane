@@ -1,0 +1,76 @@
+name: Deploy HSKeane PWA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: HSK 3.0 word list
+        type: choice
+        default: "2021"
+        options: ["2021", "2026"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HSK_EDITION: ${{ inputs.edition || '2021' }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Use hskeane.zip when it was just uploaded
+        run: |
+          archive="$(find . -maxdepth 1 -name 'hskeane*.zip' | head -n 1)"
+          if [ -n "$archive" ]; then
+            unzip -q -o "$archive" -x '.github/*'
+          elif [ ! -f package.json ]; then
+            echo "::error::Upload hskeane.zip to the top level of this repository, then run the workflow again."
+            exit 1
+          fi
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          package-manager-cache: false
+
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build the HSK 3.0 dataset
+        run: npm run build:hsk3
+
+      - name: Build the web app
+        run: VITE_BASE_PATH="/${{ github.event.repository.name }}/" npm run build
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
